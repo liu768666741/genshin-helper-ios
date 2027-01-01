@@ -44,20 +44,32 @@ final class PinnedHTTP: NSObject, URLSessionTaskDelegate {
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        handle(challenge: challenge, taskId: task.taskIdentifier, completionHandler: completionHandler)
+    }
+
+    func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        handle(challenge: challenge, taskId: nil, completionHandler: completionHandler)
+    }
+
+    private func handle(challenge: URLAuthenticationChallenge, taskId: Int?, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
         guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust,
               let trust = challenge.protectionSpace.serverTrust else {
             completionHandler(.performDefaultHandling, nil)
             return
         }
         lock.lock()
-        let pinned = pins[task.taskIdentifier]
+        var candidates: [Data] = []
+        if let taskId = taskId, let p = pins[taskId] {
+            candidates = [p]
+        } else {
+            candidates = Array(pins.values)
+        }
         lock.unlock()
         var ok = false
-        if let pinned = pinned,
-           let certs = SecTrustCopyCertificateChain(trust) as? [SecCertificate],
+        if let certs = SecTrustCopyCertificateChain(trust) as? [SecCertificate],
            let leaf = certs.first {
             let der = SecCertificateCopyData(leaf) as Data
-            ok = (der == pinned)
+            ok = candidates.contains(where: { $0 == der })
         }
         if ok {
             completionHandler(.useCredential, URLCredential(trust: trust))
@@ -70,9 +82,5 @@ final class PinnedHTTP: NSObject, URLSessionTaskDelegate {
         lock.lock()
         pins.removeValue(forKey: task.taskIdentifier)
         lock.unlock()
-    }
-
-    func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
-        completionHandler(.performDefaultHandling, nil)
     }
 }
