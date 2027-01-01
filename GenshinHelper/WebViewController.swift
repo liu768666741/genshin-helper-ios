@@ -5,9 +5,11 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
     private var webView: WKWebView!
     private var server: LocalServer?
 
+    private let background = UIColor(red: 8.0 / 255.0, green: 12.0 / 255.0, blue: 24.0 / 255.0, alpha: 1.0)
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .black
+        view.backgroundColor = background
         let root = (Bundle.main.resourceURL ?? Bundle.main.bundleURL).appendingPathComponent("webroot", isDirectory: true)
         do {
             let s = LocalServer(root: root)
@@ -31,13 +33,15 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
             wv.allowsBackForwardNavigationGestures = false
             wv.allowsLinkPreview = false
             wv.scrollView.bounces = false
-            wv.backgroundColor = .black
+            wv.backgroundColor = background
             wv.isOpaque = false
             view.addSubview(wv)
+            // Keep the web content below the status bar / Dynamic Island, while still
+            // letting the page draw to the bottom edge and use env(safe-area-inset-bottom).
             NSLayoutConstraint.activate([
                 wv.leadingAnchor.constraint(equalTo: view.leadingAnchor),
                 wv.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-                wv.topAnchor.constraint(equalTo: view.topAnchor),
+                wv.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
                 wv.bottomAnchor.constraint(equalTo: view.bottomAnchor)
             ])
             webView = wv
@@ -71,11 +75,15 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
             let path = body["path"] as? String ?? ""
             let reqBody = body["body"] as? String ?? ""
             let headers = body["headers"] as? [String: String] ?? [:]
-            if !path.hasPrefix("/player-command/v1/") {
+            let serverDict = body["server"] as? [String: Any] ?? [:]
+            let host = serverDict["host"] as? String ?? ""
+            let port = (serverDict["port"] as? NSNumber)?.intValue ?? 0
+            let cert = serverDict["cert"] as? String ?? ""
+            if !path.hasPrefix("/player-command/v1/") || host.isEmpty || port <= 0 || port > 65535 || cert.isEmpty {
                 respondJS(id: id, status: 0, body: "")
                 return
             }
-            PinnedHTTP.shared.post(path: path, body: reqBody, headers: headers) { [weak self] status, text in
+            PinnedHTTP.shared.post(host: host, port: port, certBase64: cert, path: path, body: reqBody, headers: headers) { [weak self] status, text in
                 DispatchQueue.main.async {
                     self?.respondJS(id: id, status: status, body: text)
                 }
@@ -86,15 +94,33 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
             DispatchQueue.main.async {
                 self.presentShare(name: name, content: content)
             }
+        } else if type == "copy" {
+            let text = body["text"] as? String ?? ""
+            DispatchQueue.main.async {
+                UIPasteboard.general.string = text
+            }
+        } else if type == "readClipboard" {
+            let id = body["id"] as? String ?? ""
+            DispatchQueue.main.async {
+                let text = UIPasteboard.general.string ?? ""
+                self.respondClipboardJS(id: id, text: text)
+            }
         }
     }
 
     private func respondJS(id: String, status: Int, body: String) {
+        respond(function: "__nativeHttpResponse", args: [id, status, body])
+    }
+
+    private func respondClipboardJS(id: String, text: String) {
+        respond(function: "__nativeClipboardResponse", args: [id, text])
+    }
+
+    private func respond(function name: String, args: [Any]) {
         guard let wv = webView else { return }
-        let args: [Any] = [id, status, body]
         guard let data = try? JSONSerialization.data(withJSONObject: args),
               let json = String(data: data, encoding: .utf8) else { return }
-        let js = "window.__nativeHttpResponse && window.__nativeHttpResponse.apply(null, \(json));"
+        let js = "window.\(name) && window.\(name).apply(null, \(json));"
         wv.evaluateJavaScript(js, completionHandler: nil)
     }
 

@@ -2,10 +2,18 @@
   'use strict';
   var w = window;
   if (w.AndroidBridge && w.AndroidBridge.__aphShim) return;
-  var SERVER_ID = 'story-72186-cloud';
   var PROTOCOL = 'catalogue-v1';
   var RELEASE = 'rX9On6ic1oEO6_y1cxCEZeGCFvXWsS_l_gowa0Ei_Jg';
+  var DEFAULT_CONFIG = {
+    format: 'story.connection.v1',
+    serverId: 'story-72186-cloud',
+    name: '7.3 Story Server',
+    host: '103.236.91.170',
+    ownerPort: 18088,
+    certificate: 'MIIEEjCCAnqgAwIBAgIUKpHUHd953zRkgoMLn4iJWMiliKwwDQYJKoZIhvcNAQELBQAwGTEXMBUGA1UEAwwOMTAzLjIzNi45MS4xNzAwHhcNMjYxMjI0MDEwMjM1WhcNMjgxMjIyMDEwMjM1WjAZMRcwFQYDVQQDDA4xMDMuMjM2LjkxLjE3MDCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAKbg2ZCjCOuhSKBXOLedRKn8onmn6vaZaI0bC20QT4JZxy62i5rrFU+SIpCGF2CjJRNulYYf+smwhkReq4ToNRwwpjOxZNqqftM0tXJocyxcBbGAAD/8sinpcJqE3B3R07IgGFB7GeTs2UUKFaj8P5VRwXsNei3P0WxUgDQURQlgTsr8WAij6zThMXZiQdSCY6TY6UIwZeQpzCc7NS4uHXrgnaUKaYcA2/DDvXPeaKEKmB1BQrtGDqXSqmfEmJ6RuICHE2ZW5vOE/EBMQCXipDOyIH6q3+k+SSYO0RuXnr4/8B68qkHgXot/Ri7A8lm7Yjw5eWjalUt7Hc/x3P9qseE3pOhsqIK7QI5OPf52crdzGlaM49984Mbb0/cBh8jwK6Z8pETtj6fgue+cLs3dSVcLn7WUZWD4taXadOXLxA+UB12/zF3ohD5pEjgaQO04lrxdqsL5dlE+/wgBgDqkRoC++T0s/kPt1kc+I/dB68X1/p5pc541cEIy5RmtpeCUTQIDAQABo1IwUDAMBgNVHRMBAf8EAjAAMBsGA1UdEQQUMBKHBGfsW6qHBH8AAAGHBGfsYckwDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMA0GCSqGSIb3DQEBCwUAA4IBgQBPZLB8Bl7ecrtwWK71RMq5B/FtyGohCiKXxcv9a8UskOAIquJI12V1zzN0ltEeEUXvPcTT6Yezfrxd1lRDBSNlzI9iFlk786Ct0Id5bks2iBntFbcfStkFaQbK7WzXfjZsJhAqn/69OXAs0lXUZw1D13dFsR1jXXj++ia//1DxgjD9n7V24yB49FKd+4LUKfmRIjtXwMgUMwFtUCiBzGPJ1qHXKyyeHr7+r87v/XZ21BBo8J7o6V5SlFM/W6KysSnQNepU+2OMykUNvIziBTC1XwNHX3V3xmcYxG7Z15mp+2Rgyw09HPbZRgVKljiLUmArzRI/o6BLItcEY9t5q7yo+14e26170/4mZhhlPnwMXHnvubqW+FmTkyqbxIfJhE7vYRCis8hZAE86+B0C2rDUiDOmNAEb0AFgCMKnxa4NxEoKHymFbvCHU8Ajb65z2Ogw7Bud3rAf1wkr0KOrIRFXYBPUNcX/COdqvOGjSOWeKrQjnaJP5mgqrZgJd/enTRg='
+  };
   var STATE_KEY = 'aph.state.v1';
+  var CONFIG_KEY = 'aph.config.v1';
   var KEYS_KEY = 'aph.keys.v1';
   var INSTALL_KEY = 'aph.install.v1';
   var SWITCH_KEY = 'aph.switch.v1';
@@ -42,11 +50,32 @@
     return out;
   }
 
+  function validConfig(c) {
+    return !!(c && typeof c === 'object' &&
+      c.format === 'story.connection.v1' &&
+      typeof c.serverId === 'string' && c.serverId.length > 0 &&
+      typeof c.host === 'string' && c.host.length > 0 &&
+      typeof c.certificate === 'string' && c.certificate.length > 50 &&
+      Number(c.ownerPort) > 0 && Number(c.ownerPort) < 65536);
+  }
+  function getConfig() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CONFIG_KEY) || 'null');
+      if (validConfig(c)) return c;
+    } catch (e) {}
+    return DEFAULT_CONFIG;
+  }
+  function saveConfig(c) { try { localStorage.setItem(CONFIG_KEY, JSON.stringify(c)); } catch (e) {} }
+  function isDefaultServer() { return getConfig().serverId === DEFAULT_CONFIG.serverId; }
+  function stateStorageKey() {
+    return isDefaultServer() ? STATE_KEY : (STATE_KEY + ':' + getConfig().serverId);
+  }
+
   function loadState() {
-    try { var o = JSON.parse(localStorage.getItem(STATE_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }
+    try { var o = JSON.parse(localStorage.getItem(stateStorageKey()) || '{}'); return (o && typeof o === 'object') ? o : {}; }
     catch (e) { return {}; }
   }
-  function saveState(s) { try { localStorage.setItem(STATE_KEY, JSON.stringify(s)); } catch (e) {} }
+  function saveState(s) { try { localStorage.setItem(stateStorageKey(), JSON.stringify(s)); } catch (e) {} }
   function serverNow(st) {
     var base = Number(st.serverTime) || 0, saved = Number(st.savedAt) || Date.now();
     return base + (Date.now() - saved);
@@ -90,7 +119,7 @@
     return keysPromise;
   }
 
-  var installCache = null, devicePromise = null;
+  var installCache = null, deviceCache = {};
   function installId() {
     if (installCache) return installCache;
     var s = '';
@@ -104,22 +133,24 @@
     installCache = s;
     return s;
   }
-  function device() {
-    if (!devicePromise) {
-      devicePromise = sha256(utf8('command-helper/trial-v1\u0000story-72186-cloud\u0000' + installId().toLowerCase())).then(hex);
+  function device(serverId) {
+    var key = serverId || getConfig().serverId;
+    if (!deviceCache[key]) {
+      deviceCache[key] = sha256(utf8('command-helper/trial-v1\u0000' + key + '\u0000' + installId().toLowerCase())).then(hex);
     }
-    return devicePromise;
+    return deviceCache[key];
   }
 
   var seq = 0, pending = {};
-  function nativePost(path, body, headers) {
+  function nativePost(path, body, headers, server) {
     return new Promise(function (resolve, reject) {
       var id = 'h' + (++seq);
       var timer = setTimeout(function () { if (pending[id]) { delete pending[id]; reject(err('TIMEOUT')); } }, 30000);
       pending[id] = function (status, respBody) { clearTimeout(timer); resolve({ status: status, body: respBody }); };
       try {
         if (!(w.webkit && w.webkit.messageHandlers && w.webkit.messageHandlers.nativeBridge)) throw new Error('no bridge');
-        w.webkit.messageHandlers.nativeBridge.postMessage({ type: 'http', id: id, path: String(path), body: String(body), headers: headers || {} });
+        var srv = { host: server.host, port: Number(server.ownerPort), cert: server.certificate };
+        w.webkit.messageHandlers.nativeBridge.postMessage({ type: 'http', id: id, path: String(path), body: String(body), headers: headers || {}, server: srv });
       } catch (e) {
         clearTimeout(timer); delete pending[id]; reject(err('RESPONSE'));
       }
@@ -130,6 +161,14 @@
     if (!cb) return;
     delete pending[String(id)];
     cb(Number(status) || 0, String(body == null ? '' : body));
+  };
+
+  var clipSeq = 0, clipPending = {};
+  w.__nativeClipboardResponse = function (id, text) {
+    var cb = clipPending[String(id)];
+    if (!cb) return;
+    delete clipPending[String(id)];
+    cb(String(text == null ? '' : text));
   };
 
   function applySuccess(action, d) {
@@ -183,11 +222,13 @@
   function performAction(action, input) {
     input = input || {};
     if (!subtle) return Promise.reject(err('LOCAL_KEY'));
+    var cfg = getConfig();
+    var sid = cfg.serverId;
     var st = loadState();
     var session = (action === 'login' || action === 'trial') ? '' : String(st.sessionToken || '');
-    return Promise.all([keys(), device()]).then(function (vals) {
+    return Promise.all([keys(), device(sid)]).then(function (vals) {
       var k = vals[0], dev = vals[1];
-      var payload = { serverId: SERVER_ID, device: dev, protocol: PROTOCOL };
+      var payload = { serverId: sid, device: dev, protocol: PROTOCOL };
       if (action === 'login') {
         var acc = String(input.account || '').trim();
         if (!acc || acc.length > 64) throw err('BAD_REQUEST');
@@ -197,7 +238,7 @@
       var payloadStr = JSON.stringify(payload);
       var payloadB64 = b64url(utf8(payloadStr));
       var challenge = JSON.stringify({ seal: 'challenge', release: RELEASE, device: dev });
-      return nativePost('/player-command/v1/status', challenge, {}).then(function (r1) {
+      return nativePost('/player-command/v1/status', challenge, {}, cfg).then(function (r1) {
         if (r1.status === 429) throw err('RATE_LIMIT');
         if (r1.status === 404 || r1.status === 405) throw err('UPDATE_REQUIRED');
         if (r1.status !== 200) throw err('HANDSHAKE');
@@ -207,7 +248,7 @@
         var nonce = cj.data.nonce;
         if (cj.data.release && cj.data.release !== RELEASE) throw err('HANDSHAKE');
         if (action === 'info') {
-          return { ok: true, data: { protocol: PROTOCOL, serverId: SERVER_ID } };
+          return { ok: true, data: { protocol: PROTOCOL, serverId: sid } };
         }
         return sha256(utf8(session)).then(function (sh) {
           var msg = 'Story catalogue signed request 1\n' + RELEASE + '\n' + nonce + '\n' + action + '\n' + b64url(sh) + '\nopen\n' + k.ecPub + '\n' + k.rsaPub + '\n' + payloadB64;
@@ -220,7 +261,7 @@
           });
           var headers = {};
           if (action === 'status' && session) headers['X-Player-Session'] = session;
-          return nativePost('/player-command/v1/' + action, proof, headers);
+          return nativePost('/player-command/v1/' + action, proof, headers, cfg);
         }).then(function (r2) {
           if (r2.status === 429) throw err('RATE_LIMIT');
           if (r2.status === 404 || r2.status === 405) throw err('UPDATE_REQUIRED');
@@ -233,7 +274,7 @@
             throw err(code);
           }
           var d = j.data || {};
-          if (d.protocol !== PROTOCOL || d.serverId !== SERVER_ID) throw err('RESPONSE');
+          if (d.protocol !== PROTOCOL || d.serverId !== sid) throw err('RESPONSE');
           if (d.nonce && d.nonce !== nonce) throw err('RESPONSE');
           if (d.release && d.release !== RELEASE) throw err('RESPONSE');
           applySuccess(action, d);
@@ -279,15 +320,22 @@
   }
   function copyText(text) {
     var s = String(text == null ? '' : text);
+    var ok = false;
     try {
       var ta = document.createElement('textarea');
       ta.value = s; ta.setAttribute('readonly', '');
       ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, s.length);
-      var ok = document.execCommand('copy');
+      ok = document.execCommand('copy');
       document.body.removeChild(ta);
-      if (ok) return true;
     } catch (e) {}
+    try {
+      if (w.webkit && w.webkit.messageHandlers && w.webkit.messageHandlers.nativeBridge) {
+        w.webkit.messageHandlers.nativeBridge.postMessage({ type: 'copy', text: s });
+        return true;
+      }
+    } catch (e) {}
+    if (ok) return true;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(s).catch(function () {});
@@ -297,10 +345,44 @@
     return false;
   }
   function readClipboard() {
+    return new Promise(function (resolve) {
+      try {
+        if (w.webkit && w.webkit.messageHandlers && w.webkit.messageHandlers.nativeBridge) {
+          var id = 'c' + (++clipSeq);
+          var timer = setTimeout(function () { if (clipPending[id]) { delete clipPending[id]; resolve(''); } }, 8000);
+          clipPending[id] = function (text) { clearTimeout(timer); resolve(text); };
+          w.webkit.messageHandlers.nativeBridge.postMessage({ type: 'readClipboard', id: id });
+          return;
+        }
+      } catch (e) {}
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          navigator.clipboard.readText().then(function (t) { resolve(String(t || '')); }).catch(function () { resolve(''); });
+          return;
+        }
+      } catch (e) {}
+      resolve('');
+    });
+  }
+  function readFile() {
     try {
-      if (navigator.clipboard && navigator.clipboard.readText) return navigator.clipboard.readText().catch(function () { return ''; });
+      var input = document.createElement('input');
+      input.type = 'file'; input.accept = '.gmh,.txt,.json,application/json,text/plain';
+      input.style.position = 'fixed'; input.style.left = '-9999px'; input.style.top = '0';
+      input.addEventListener('change', function () {
+        var f = input.files && input.files[0];
+        if (!f) { input.remove(); return; }
+        var r = new FileReader();
+        r.onload = function () {
+          try { w.dispatchEvent(new w.CustomEvent('native-file', { detail: String(r.result || '') })); } catch (e) {}
+          input.remove();
+        };
+        r.onerror = function () { input.remove(); };
+        r.readAsText(f);
+      });
+      document.body.appendChild(input);
+      input.click();
     } catch (e) {}
-    return Promise.resolve('');
   }
   function saveFile(name, content) {
     try {
@@ -328,10 +410,38 @@
     setSwitch(true);
     try { w.location.href = '/entrance.html'; } catch (e) {}
   }
+  function importStoryConnection() {
+    try {
+      var input = document.createElement('input');
+      input.type = 'file'; input.accept = '.json,application/json,text/plain';
+      input.style.position = 'fixed'; input.style.left = '-9999px'; input.style.top = '0';
+      input.addEventListener('change', function () {
+        var f = input.files && input.files[0];
+        if (!f) { input.remove(); return; }
+        var r = new FileReader();
+        r.onload = function () {
+          var c = null;
+          try { c = JSON.parse(String(r.result || '')); } catch (e) {}
+          if (!validConfig(c)) { try { alert('连接配置无效，请使用服主导出的 JSON 文件'); } catch (e) {} input.remove(); return; }
+          saveConfig(c);
+          setSwitch(false);
+          try { w.location.href = '/entrance.html'; } catch (e) {}
+          input.remove();
+        };
+        r.onerror = function () { input.remove(); };
+        r.readAsText(f);
+      });
+      document.body.appendChild(input);
+      input.click();
+    } catch (e) {}
+  }
 
   var api = {
     __aphShim: true,
-    storyConnection: function () { return JSON.stringify({ configured: true, serverId: SERVER_ID, name: '7.3 Story Server' }); },
+    storyConnection: function () {
+      var c = getConfig();
+      return JSON.stringify({ configured: true, serverId: c.serverId, name: c.name || '7.3 Story Server' });
+    },
     playerAuthView: playerAuthView,
     playerAuthRequest: playerAuthRequest,
     cancelRequest: function (id) {},
@@ -342,6 +452,8 @@
     commandWindowMillis: commandWindowMillis,
     copyText: copyText,
     readClipboard: readClipboard,
+    readFile: readFile,
+    importStoryConnection: importStoryConnection,
     saveFile: saveFile
   };
   w.AndroidBridge = api;

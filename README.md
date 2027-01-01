@@ -4,25 +4,27 @@
 
 ## 已实现
 
-- 本地 HTTP 服务（`LocalServer.swift`）提供打包的网页资源，WKWebView 加载 `http://127.0.0.1:<port>/entrance.html`
-- 证书固定的 HTTPS 请求（`PinnedHTTP.swift`，使用 APK 内置的 7.3 剧情服证书固定服务器证书）
-- 注入 `window.AndroidBridge` 兼容层（`webroot/bridge-shim.js`）：
+- 本地 HTTP 服务（`LocalServer.swift`，固定端口 18089）提供打包的网页资源，WKWebView 加载 `http://127.0.0.1:18089/entrance.html`
+- 证书固定的 HTTPS 请求（`PinnedHTTP.swift`，按连接配置里的证书做逐请求固定）
+- 注入 `window.AndroidBridge` 兼容层（`webroot/bridge-shim.js`），覆盖安卓端暴露的全部方法：
   - 设备密钥：EC P-256（签名）+ RSA-2048（加密公钥），保存在 WebView 本地存储
-  - 认证签名：挑战 → 64 位 base64url 签名 → 请求 `/player-command/v1/{info,status,login,trial,logout}`
+  - 认证签名：挑战 → base64url 签名 → 请求 `/player-command/v1/{info,status,login,trial,logout}`
   - 试用（trial）、登录（login）、状态刷新（status，带 `X-Player-Session` 请求头）、登出（logout）
+  - `assistantSignIn`（「登录账号」跳转登录页）、`loginReason`、`playerAuthClear`
   - 会话计时 `commandWindowMillis()`，到期后页面自动隐藏
-  - `copyText` / `readClipboard` / `saveFile`（文件导出通过 iOS 分享面板）
+  - `copyText` / `readClipboard`（原生剪贴板）/ `readFile`（文件选择并派发 `native-file` 事件）/ `saveFile`（iOS 分享面板导出）
+  - `importStoryConnection`：导入 `story.connection.v1` 连接 JSON 后可切换服务器，状态按服务器分别保存
   - 指令库网页（`index.html`、`quick/`、`data/`、`lang/` 等）已离线打包，不需要联网解密
 - 原 `web.pack` 的入口页、`catalogue.pack` 的完整指令库、`profile.pack` 的内置 7.3 剧情服配置都已还原并打包
+- 已做 iOS 安全区适配：顶部内容位于状态栏 / 灵动岛下方，底部保留 `env(safe-area-inset-bottom)`，适用于 iPhone 16 Pro Max 等全面屏机型
+- 带正式应用图标（`Assets.xcassets/AppIcon.appiconset`）
 
 ## 不支持的 / 限制
 
-- **换服务器 / 导入其他服务器连接配置**：未实现（证书固定和服务器配置写死在代码里）
-- **assistantSignIn**：未实现（原功能依赖安卓助手登录）
-- **文件导入**：`readFile` 未提供，主界面的导入走浏览器文件选择（如果该页面依赖原生桥则可能不可用）
 - 服务器是否接受非安卓原版客户端：已验证「7.3 剧情服」的试用和状态刷新可用（2027-01-01）
 - 试用会话只有 1 小时（服务器返回 `expiresAt - serverTime = 3600000`），到期需用已登记账号登录或联系服主续期
-- 未在真机上完整测试
+- 换服务器需服主提供配套的 `story.connection.v1` JSON 连接文件；其他服务器的版本兼容性未逐一测试
+- 真机测试仍在进行，欢迎反馈问题
 
 ## 如何编译
 
