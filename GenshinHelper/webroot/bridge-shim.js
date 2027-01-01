@@ -8,6 +8,7 @@
   var STATE_KEY = 'aph.state.v1';
   var KEYS_KEY = 'aph.keys.v1';
   var INSTALL_KEY = 'aph.install.v1';
+  var SWITCH_KEY = 'aph.switch.v1';
   var subtle = (w.crypto && w.crypto.subtle) || null;
 
   function err(code) { var e = new Error(code); e.code = code; return e; }
@@ -50,6 +51,8 @@
     var base = Number(st.serverTime) || 0, saved = Number(st.savedAt) || Date.now();
     return base + (Date.now() - saved);
   }
+  function isSwitch() { try { return localStorage.getItem(SWITCH_KEY) === '1'; } catch (e) { return false; } }
+  function setSwitch(v) { try { if (v) localStorage.setItem(SWITCH_KEY, '1'); else localStorage.removeItem(SWITCH_KEY); } catch (e) {} }
 
   var keysPromise = null;
   function keys() {
@@ -131,6 +134,7 @@
 
   function applySuccess(action, d) {
     var st = loadState(), now = Date.now();
+    setSwitch(false);
     if (action === 'logout') {
       st.sessionToken = ''; st.kind = ''; st.expiresAt = 0; st.permanent = false; st.reason = '';
       saveState(st); return;
@@ -317,7 +321,12 @@
     var st = loadState();
     st.sessionToken = ''; st.kind = ''; st.expiresAt = 0; st.permanent = false; st.reason = '';
     saveState(st);
+    setSwitch(false);
     return JSON.stringify({ ok: true });
+  }
+  function assistantSignIn() {
+    setSwitch(true);
+    try { w.location.href = '/entrance.html'; } catch (e) {}
   }
 
   var api = {
@@ -327,8 +336,9 @@
     playerAuthRequest: playerAuthRequest,
     cancelRequest: function (id) {},
     playerAuthClear: playerAuthClear,
-    resumeCommands: function () { try { setTimeout(function () { w.location.replace('/index.html'); }, 30); } catch (e) {} return true; },
-    loginReason: function () { return loadState().reason || ''; },
+    resumeCommands: function () { setSwitch(false); try { setTimeout(function () { w.location.replace('/index.html'); }, 30); } catch (e) {} return true; },
+    assistantSignIn: assistantSignIn,
+    loginReason: function () { return isSwitch() ? 'switch' : (loadState().reason || ''); },
     commandWindowMillis: commandWindowMillis,
     copyText: copyText,
     readClipboard: readClipboard,

@@ -26,12 +26,12 @@
 
 ## 如何编译
 
-推送到 GitHub 后，Actions 会自动在 macOS 机器上编译。也可手动触发 `Build unsigned IPA`。
+推送到 GitHub 后，Actions 会自动在 macOS 机器上编译。也可手动触发 `Build IPA Intel`（使用 `macos-15-intel` 运行器，因为 macOS arm64 运行器排队很久）。
 
 工作流会生成并上传两个 artifact：
 
-- `GenshinHelper-unsigned-ipa`：未签名 IPA（`GenshinHelper-unsigned.ipa`）
-- `build-log`：构建日志
+- `GenshinHelper-unsigned-ipa-intel`：未签名 IPA（`GenshinHelper-unsigned.ipa`）
+- `build-log-intel`：构建日志
 
 ## 如何安装到 iPhone
 
