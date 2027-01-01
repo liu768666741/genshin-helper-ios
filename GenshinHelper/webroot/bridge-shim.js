@@ -457,4 +457,89 @@
     saveFile: saveFile
   };
   w.AndroidBridge = api;
+
+  // ---------------------------------------------------------------------
+  // Resilient local JSON loading.
+  //
+  // The page reads its bundled data files (characters, weapons, artefacts,
+  // quests, language packs...) with fetch() from the in-app HTTP server.
+  // If a request fails or stalls, fall back to reading the exact same file
+  // from the app bundle through the native bridge. After the first failure
+  // all follow-up JSON reads go straight to the native path.
+  // ---------------------------------------------------------------------
+  var resSeq = 0, resPending = {}, nativeJsonOnly = false;
+
+  w.__aphResourceChunk = function (id, chunk) {
+    var p = resPending[String(id)];
+    if (!p) return;
+    if (chunk === '') {
+      delete resPending[String(id)];
+      try {
+        var total = 0, i;
+        for (i = 0; i < p.chunks.length; i++) total += p.chunks[i].length;
+        var all = new Uint8Array(total), off = 0;
+        for (i = 0; i < p.chunks.length; i++) { all.set(p.chunks[i], off); off += p.chunks[i].length; }
+        p.resolve(new TextDecoder('utf-8').decode(all));
+      } catch (e) { p.reject(e); }
+      return;
+    }
+    try {
+      var bin = atob(chunk), u = new Uint8Array(bin.length);
+      for (var k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
+      p.chunks.push(u);
+    } catch (e) { delete resPending[String(id)]; p.reject(e); }
+  };
+  w.__aphResourceFail = function (id) {
+    var p = resPending[String(id)];
+    if (!p) return;
+    delete resPending[String(id)];
+    p.reject(new Error('resource-unavailable'));
+  };
+  function nativeReadText(path) {
+    return new Promise(function (resolve, reject) {
+      if (!(w.webkit && w.webkit.messageHandlers && w.webkit.messageHandlers.nativeBridge)) { reject(new Error('no bridge')); return; }
+      var id = 'res-' + (++resSeq);
+      resPending[id] = { resolve: resolve, reject: reject, chunks: [] };
+      w.webkit.messageHandlers.nativeBridge.postMessage({ type: 'readResource', id: id, path: String(path) });
+    });
+  }
+  var origFetch = w.fetch ? w.fetch.bind(w) : null;
+  if (origFetch) {
+    w.fetch = function (input, init) {
+      var rawUrl = '', method = 'GET';
+      try {
+        rawUrl = typeof input === 'string' ? input : (input && input.url) || '';
+        method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+      } catch (e) {}
+      var abs = null;
+      try { abs = new URL(rawUrl, w.location.href); } catch (e) {}
+      var localJson = abs && abs.origin === w.location.origin && method === 'GET' && /\.json$/i.test(abs.pathname) &&
+        w.webkit && w.webkit.messageHandlers && w.webkit.messageHandlers.nativeBridge;
+      if (!localJson) return origFetch(input, init);
+      var path = abs.pathname;
+      try { path = decodeURIComponent(path); } catch (e) {}
+      function fromNative() {
+        return nativeReadText(path).then(function (text) {
+          return new Response(text, { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+        });
+      }
+      if (nativeJsonOnly) return fromNative();
+      return new Promise(function (resolve, reject) {
+        var done = false, timer = 0;
+        function useNative(fallbackError) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          nativeJsonOnly = true;
+          fromNative().then(resolve, function () { reject(fallbackError || new Error('resource-unavailable')); });
+        }
+        timer = setTimeout(function () { useNative(new Error('timeout')); }, 3000);
+        origFetch(input, init).then(function (res) {
+          if (done) return;
+          if (res && res.ok) { done = true; clearTimeout(timer); resolve(res); return; }
+          useNative(new Error('http-' + (res ? res.status : 'error')));
+        }, function (e) { useNative(e); });
+      });
+    };
+  }
 })();

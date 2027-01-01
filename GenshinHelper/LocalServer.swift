@@ -3,7 +3,7 @@ import Network
 
 final class LocalServer {
     private let root: URL
-    private let queue = DispatchQueue(label: "aph.local.server")
+    private let listenerQueue = DispatchQueue(label: "aph.local.listener")
     private var listener: NWListener?
     private(set) var port: UInt16 = 0
 
@@ -34,7 +34,7 @@ final class LocalServer {
         l.newConnectionHandler = { [weak self] conn in
             self?.accept(conn)
         }
-        l.start(queue: queue)
+        l.start(queue: listenerQueue)
         _ = sem.wait(timeout: .now() + 5)
         guard readyPort != 0 else {
             throw NSError(domain: "LocalServer", code: 1, userInfo: [NSLocalizedDescriptionKey: "Could not start local server"])
@@ -45,7 +45,10 @@ final class LocalServer {
     }
 
     private func accept(_ conn: NWConnection) {
-        conn.start(queue: queue)
+        // Each connection gets its own serial queue so a slow/large response on
+        // one request never blocks the listener or other concurrent requests.
+        let q = DispatchQueue(label: "aph.local.connection")
+        conn.start(queue: q)
         receive(conn, buffer: Data())
     }
 
@@ -99,7 +102,10 @@ final class LocalServer {
         header += "Connection: close\r\n\r\n"
         var out = Data(header.utf8)
         out.append(body)
-        conn.send(content: out, completion: .contentProcessed { _ in conn.cancel() })
+        // Mark this as the final message so TCP sends a clean FIN after the
+        // body. Cancel only once that has been handed to the network stack;
+        // otherwise WebKit can see a reset before it has read the response.
+        conn.send(content: out, contentContext: .finalMessage, isComplete: true, completion: .contentProcessed { _ in conn.cancel() })
     }
 
     private static func mimeType(for ext: String) -> String {

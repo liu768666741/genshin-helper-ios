@@ -4,6 +4,7 @@ import WebKit
 final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate {
     private var webView: WKWebView!
     private var server: LocalServer?
+    private var webroot: URL?
 
     private let background = UIColor(red: 8.0 / 255.0, green: 12.0 / 255.0, blue: 24.0 / 255.0, alpha: 1.0)
 
@@ -11,6 +12,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         super.viewDidLoad()
         view.backgroundColor = background
         let root = (Bundle.main.resourceURL ?? Bundle.main.bundleURL).appendingPathComponent("webroot", isDirectory: true)
+        webroot = root
         do {
             let s = LocalServer(root: root)
             let port = try s.start()
@@ -105,7 +107,43 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
                 let text = UIPasteboard.general.string ?? ""
                 self.respondClipboardJS(id: id, text: text)
             }
+        } else if type == "readResource" {
+            let id = body["id"] as? String ?? ""
+            let path = body["path"] as? String ?? ""
+            readResource(id: id, path: path)
         }
+    }
+
+    /// Reads a bundled resource for the JS fetch fallback. The file is split into
+    /// base64 chunks (each a multiple of 4 characters) so very large data files
+    /// can be handed to JavaScript without hitting evaluateJavaScript size limits.
+    private func readResource(id: String, path: String) {
+        guard let root = webroot else {
+            respond(function: "__aphResourceFail", args: [id])
+            return
+        }
+        let rootPath = root.standardizedFileURL.path
+        let rel = path.hasPrefix("/") ? String(path.dropFirst()) : path
+        let fileURL = root.appendingPathComponent(rel).standardizedFileURL
+        guard !rel.isEmpty,
+              fileURL.path.hasPrefix(rootPath),
+              !fileURL.hasDirectoryPath,
+              FileManager.default.fileExists(atPath: fileURL.path),
+              let data = try? Data(contentsOf: fileURL) else {
+            respond(function: "__aphResourceFail", args: [id])
+            return
+        }
+        let encoded = data.base64EncodedString() as NSString
+        let total = encoded.length
+        let chunkSize = 393216
+        var offset = 0
+        while offset < total {
+            let length = min(chunkSize, total - offset)
+            let chunk = encoded.substring(with: NSRange(location: offset, length: length))
+            respond(function: "__aphResourceChunk", args: [id, chunk])
+            offset += length
+        }
+        respond(function: "__aphResourceChunk", args: [id, ""])
     }
 
     private func respondJS(id: String, status: Int, body: String) {
