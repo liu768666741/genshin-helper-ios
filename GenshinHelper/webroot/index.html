@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <meta name="theme-color" content="#080c18" />
+    <link rel="icon" href="data:,">
+    <meta name="msapplication-TileColor" content="#080c18">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#ffc6c7">
+    <meta name="apple-mobile-web-app-title" content="原神指令助手">
+
+    <title bind="title">原神指令助手</title>
+    <meta name="description" content="原神指令助手：查询角色与装备资料，生成、复制并收藏自己的游戏指令。">
+    <link rel="stylesheet" href="./shared/fast-scroll.css">
+<script src="./shared/session-boundary.js"></script>
+  <script type="module" crossorigin src="./assets/index-zJU9cW4O.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BtXlk_AF.css">
+</head>
+
+<body>
+    <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8z"/></symbol>
+        <symbol id="i-gem" viewBox="0 0 24 24"><path d="m8 3-5 6 9 12 9-12-5-6zM3 9h18M8 3l4 18 4-18"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-3-2H4zM13 7a3 3 0 0 1 3-3h5v15h-5a4 4 0 0 0-3 2"/></symbol>
+        <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 3 4 0 .8 3 2.4 1.4 3-.8 2 3.5-2.2 2.2v2.8l2.2 2.2-2 3.5-3-.8-2.4 1.4-.8 3h-4l-.8-3-2.4-1.4-3 .8-2-3.5L4 14.9v-2.8L1.8 9.9l2-3.5 3 .8L9.2 5.8z" transform="translate(1 -1) scale(.92)"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 15zM13 21h8"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    </defs></svg>
+    <div id="app" class="hide">
+        <div id="menu-list">
+            <div class="panel-heading"><div><p class="panel-eyebrow">我的收藏夹</p><h2>已存指令</h2></div><button type="button" class="close-panel" data-close-panel="menu-icon" aria-label="关闭已存指令"><svg class="ui-icon"><use href="#i-close"/></svg></button></div>
+            <p class="panel-description" id="saved-selection-status" aria-live="polite">勾选指令组，即可复制或导出。</p>
+            <div class="button-group">
+                <button type="button" bind="copy-btn" id="menu-copy" disabled>📋Copy</button>
+            </div>
+            <div class="button-group">
+                <button type="button" bind="share-btn" id="menu-share">🔗Share</button>
+            </div>
+            <div id="menu-hide" class="menu-icon-hide">🤏</div>
+            <div id="saved-empty" hidden><p>还没有保存的指令组</p><p>生成指令后添加到编辑页并保存，也可以直接保存整套圣遗物。</p><button type="button" id="saved-start" class="primary-action">去生成指令</button></div>
+            <div id="saved-command-group"></div>
+        </div>
+
+        <div id="command-generator">
+            <header class="app-header">
+                <div class="app-heading">
+                    <div class="app-mark app-mark-command" aria-hidden="true" style="background:none;border:0;box-shadow:none;display:grid;place-items:center"><img src="/assistant-portrait.png" width="34" height="34" alt="" style="display:block;flex:none;border-radius:11px;outline:1px solid #91faff22;outline-offset:-1px"></div>
+                    <div><h1 bind="app-name">原神指令助手</h1><p bind="app-tagline">查询 · 生成 · 复制</p></div>
+                    <span class="offline-badge" id="account-label">核对中</span>
+                </div>
+                <div class="app-shortcuts">
+                    <a id="open-quick" class="quick-entry" href="./quick/index.html" aria-label="打开玩家快捷指令"><svg class="ui-icon" aria-hidden="true"><use href="#i-bolt"/></svg><strong>快捷指令</strong><small>常用玩法预设</small></a>
+                    <button type="button" id="open-catalog"><svg class="ui-icon" aria-hidden="true"><use href="#i-book"/></svg><strong>分版本资料库</strong><small>查询名称 / ID</small></button>
+                    <button type="button" id="open-artifacts"><svg class="ui-icon" aria-hidden="true"><use href="#i-gem"/></svg><strong>圣遗物配装</strong><small>定制主副属性</small></button>
+                    <button type="button" id="open-player-auth" aria-haspopup="dialog" aria-controls="player-auth-bar"><svg class="ui-icon" aria-hidden="true"><use href="#i-settings"/></svg><strong>账号与时长</strong><small id="story-access-status">查看剩余时间</small></button>
+                </div>
+            </header>
+            <section class="generator-core-picker" aria-labelledby="generator-core-label">
+                <button type="button" class="syntax-picker-heading" id="open-syntax-help" aria-label="查看指令语法差异和示例" aria-haspopup="dialog" aria-controls="syntax-help"><span id="generator-core-label">指令语法</span><span class="syntax-help-mark" aria-hidden="true">?</span></button>
+                <div class="generator-core-options" role="group" aria-labelledby="generator-core-label">
+                    <button type="button" data-command-profile="astaps-7.2" aria-label="指令服语法，A 型，7.3" aria-pressed="true"><strong>指令服</strong><small>A 型 · 7.3</small></button>
+                    <button type="button" data-command-profile="story-7.2" aria-label="剧情服语法，参数式，7.3" aria-pressed="false"><strong>剧情服</strong><small>参数式 · 7.3</small></button>
+                </div>
+                <select id="generator-core-select" hidden aria-hidden="true" tabindex="-1">
+                    <option value="astaps-7.2">指令服语法 · A 型 · 7.3</option>
+                    <option value="story-7.2">剧情服语法 · 参数式 · 7.3</option>
+                </select>
+            </section>
+            <div id="input">
+                <div id="list">
+                    <div id="command-list-title">
+                        <div><h2 bind="command-list">指令列表</h2></div>
+                        <div class="section-actions"><button type="button" class="subtle-action" data-generator-home>首页</button><button type="button" id="list-hide" aria-label="收起指令列表" aria-expanded="true" aria-controls="command-list-body">收起</button></div>
+                    </div>
+                    <div id="command-list-body">
+                    <section id="story-entry" aria-labelledby="story-entry-name" hidden>
+                        <div class="story-intro">
+                            <h3 id="story-entry-name"><svg class="ui-icon" aria-hidden="true"><use href="#i-book"/></svg>剧情与探索</h3>
+                            <button id="story-chapters" type="button" aria-haspopup="dialog">查找章节<svg class="ui-icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                        </div>
+                        <div class="story-shortcuts">
+                            <button type="button" id="story-begin">开启剧情</button>
+                            <button type="button" id="story-next">查看下一步</button>
+                            <button type="button" id="story-map">解锁地图</button>
+                        </div>
+                        <button type="button" id="side-launch" class="side-launch" data-open-overview aria-haspopup="dialog" aria-controls="side-overview">任务总览<span>未接支线与接取条件　›</span></button>
+            <p id="story-instructions" aria-live="polite">先在游戏里发送「开通指令」，再点按钮复制，回到单人世界私聊「指令专属机器人」发送。已有剧情会保留。</p>
+                    </section>
+                    <div id="command-search">
+                        <span bind="command-search">Search: </span>
+                        <div class="generator-search"><svg class="ui-icon" aria-hidden="true"><use href="#i-search"/></svg><input bind="command-search-input" bind-target="placeholder"
+                            placeholder="搜索名称、指令或 ID" id="search-input" type="search" autocomplete="off"><button type="button" id="generator-search-clear" aria-label="清空指令搜索" hidden>×</button></div>
+                    </div>
+                    <p id="generator-count" class="result-caption" aria-live="polite">正在读取指令…</p>
+                    <div id="command-list"></div>
+                    </div>
+                </div>
+                <div id="choose" style="display: none;">
+                    <div class="section-actions generator-return"><p id="selected-command-label" class="result-caption"></p><button type="button" class="subtle-action" id="change-command">更换指令</button></div>
+                    <span class="section-kicker">02 / 调整参数</span>
+                    <h2 bind="choose-param">Set Parameters</h2>
+                    <div id="params"></div>
+                </div>
+            </div>
+            <div id="output" style="display: none;">
+                <span class="section-kicker">03 / 复制使用</span>
+                <h2 bind="output-result">
+                    Results
+                </h2>
+                <div id="output-area">
+                    <span id="output-span" bind="output-tips" bind-target="title" title="click to copy"></span>
+                </div>
+                <div id="generated-artifact-options" class="artifact-output-options" hidden><label><input id="generated-artifact-shortstat" type="checkbox">使用短指令</label><p>用 /g 缩短指令。超过 80 字时用数字顺序写法，保留词条和次数。关闭后恢复 /give。</p></div>
+                <p id="generated-command-length" class="command-length" role="status" hidden></p>
+                <p id="story-availability" class="generator-warning" role="status" hidden></p>
+                <button type="button" id="copy-generated" class="primary-action">复制指令</button>
+
+                <div class="button-group">
+                    <button type="button" id="command-push" bind="command-push">📦 Push To Worktop</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="mask"></div>
+    <div id="modal-select" class="hide">
+        <div class="picker-heading"><h2 id="picker-title">选择条目</h2><button type="button" id="picker-close" class="close-panel" aria-label="关闭资源选择"><svg class="ui-icon"><use href="#i-close"/></svg></button></div>
+        <div id="modal-search-bar">
+            <input id="modal-search" aria-label="搜索条目" placeholder="搜索名称、ID 或标签" autocomplete="off">
+            <span id="modal-search-clear" role="button" aria-label="清空搜索">×</span>
+        </div>
+        <div id="modal-srarch-setting"></div>
+        <div id="modal-select-data"></div>
+    </div>
+
+    <div id="nav">
+        <div id="menu-icon" role="button" tabindex="0" aria-label="已存指令组"><svg class="ui-icon" aria-hidden="true"><use href="#i-save"/></svg></div>
+        <div id="catalog-icon" role="button" tabindex="0" aria-label="分版本资料库"><svg class="ui-icon" aria-hidden="true"><use href="#i-book"/></svg></div>
+        <div id="command-list-icon" role="button" tabindex="0" aria-label="指令列表"><svg class="ui-icon" aria-hidden="true"><use href="#i-grid"/></svg></div>
+        <div id="worktop-icon" role="button" tabindex="0" aria-label="编辑指令组"><svg class="ui-icon" aria-hidden="true"><use href="#i-edit"/></svg></div>
+        <div id="setting-icon" role="button" tabindex="0" aria-label="设置"><svg class="ui-icon" aria-hidden="true"><use href="#i-settings"/></svg></div>
+    </div>
+
+    <div id="player-auth-bar" class="side-bar" role="dialog" aria-modal="true" aria-labelledby="player-auth-title">
+        <div class="panel-heading"><h2 id="player-auth-title">账号与时长</h2><button type="button" id="player-auth-close" class="close-panel" aria-label="关闭账号页"><svg class="ui-icon"><use href="#i-close"/></svg></button></div>
+        <div class="account-sections">
+            <section class="player-auth-card access-card">
+              <header class="auth-server"><strong>7.3 剧情服</strong><span id="catalogue-kind">正在核对</span></header>
+              <div class="time-display" id="time-display"><strong id="catalogue-balance"></strong><p id="catalogue-through"></p></div>
+              <p id="catalogue-hint"></p>
+              <div class="player-auth-actions"><button type="button" id="assistant-login">切换账号</button><button type="button" id="player-auth-refresh">刷新时长</button></div>
+              <p id="catalogue-notice" role="status" hidden></p>
+            </section>
+            <section class="player-auth-card access-card activation">
+              <h3>游戏内开通指令</h3>
+              <p>进入自己的世界，把「开通指令」私聊发给「指令专属机器人」。已开通的角色可以直接使用。</p>
+              <button type="button" id="open-self-command" class="primary-action">复制「开通指令」</button>
+              <div class="story-quick"><button type="button" id="story-qualification">复制「授权状态」</button><button type="button" id="story-assist">复制「帮助」</button></div>
+              <p>退出助手或到期都不影响游戏内资格。若服主已禁用，请联系服主重新开放后再发送。</p>
+            </section>
+            <div class="access-account"><button type="button" id="story-config-load">更换服务器</button><button type="button" id="player-auth-logout">退出助手</button></div>
+
+            <details class="usage-guide"><summary>剧情、地图与常用查询</summary>
+              <p>点击只复制，需在自己的世界私聊机器人。背包预览带有 --dry-run，保留该参数，勿改为清理指令。</p>
+              <div id="story-read-actions" class="story-quick"></div>
+            </details>
+        </div>
+    </div>
+
+    <div id="artifact-bar" class="side-bar">
+        <div class="artifact-heading"><div><p class="panel-eyebrow">打造你的专属配装</p><h2>圣遗物配装</h2></div><button type="button" id="artifact-close" class="close-panel" aria-label="关闭圣遗物配装"><svg class="ui-icon"><use href="#i-close"/></svg></button></div>
+        <div id="artifact-parts" aria-label="选择圣遗物部位" hidden></div>
+        <p id="artifact-loading" role="status">正在读取圣遗物资料…</p>
+        <button id="artifact-retry" type="button" hidden>重新读取</button>
+        <div id="artifact-content" hidden>
+            <section id="artifact-syntax-picker" aria-labelledby="artifact-syntax-label"><span id="artifact-syntax-label">指令语法</span><div class="artifact-syntax-options" role="group" aria-labelledby="artifact-syntax-label"><button type="button" data-artifact-profile="astaps-7.2" aria-label="指令服语法，A 型，7.3" aria-pressed="false"><strong>指令服语法</strong><small>A 型 · 7.3</small></button><button type="button" data-artifact-profile="story-7.2" aria-label="剧情服语法，参数式，7.2" aria-pressed="false"><strong>剧情服语法</strong><small>参数式 · 7.2</small></button></div><p id="artifact-syntax-current" class="artifact-help" role="status"></p></section>
+            <div class="artifact-character-picker">
+                <label class="artifact-label" for="artifact-character-search">角色配装</label>
+                <div class="panel-search"><input id="artifact-character-search" type="search" placeholder="搜索角色名 / 别称 / ID" autocomplete="off"><button type="button" id="artifact-character-search-clear" class="search-clear" aria-label="清空角色搜索" hidden>×</button></div>
+                <div class="artifact-release-controls"><select id="artifact-character-year" aria-label="角色首发年份"></select><select id="artifact-character-order" aria-label="角色时间排序"><option value="newest">新到旧</option><option value="oldest">旧到新</option></select></div>
+                <select id="artifact-character" aria-label="选择配装角色"></select>
+                <label class="artifact-preset-filter"><input type="checkbox" id="artifact-presets-only">只看有参考配装的角色</label>
+                <p id="artifact-character-count" class="artifact-help" role="status"></p>
+                <label class="artifact-label" for="artifact-build-preset">参考配装 · 具体玩法</label>
+                <select id="artifact-build-preset" disabled></select>
+                <p id="artifact-selection-note" class="artifact-help"></p>
+                <div class="artifact-picker-actions"><button type="button" id="artifact-apply-preset" disabled>应用配装</button><button type="button" id="artifact-start-custom">自定义配装</button></div>
+            </div>
+            <div id="artifact-editor" hidden>
+            <label class="artifact-label" for="artifact-search">自定义套装</label>
+            <div class="panel-search"><input id="artifact-search" type="search" placeholder="套装名、冰套或套装编号" autocomplete="off"><button type="button" id="artifact-search-clear" class="search-clear" aria-label="清空套装搜索" hidden>×</button></div>
+            <select id="artifact-set" aria-label="圣遗物套装"></select>
+            <p id="artifact-count" role="status"></p>
+            <div class="artifact-quality">
+                <label class="artifact-label">星级<select id="artifact-stars" aria-label="圣遗物星级"></select></label>
+                <label class="artifact-label">强化等级<input id="artifact-level" aria-label="圣遗物强化等级" type="number" inputmode="numeric" min="0" max="20" step="1"></label>
+            </div>
+            <div class="artifact-preset"><strong id="artifact-preset-name"></strong><details class="artifact-note"><summary>配装说明</summary><p id="artifact-preset-note"></p></details></div>
+            <h3 id="artifact-piece-name"></h3>
+            <label class="artifact-label" for="artifact-variant">物品 ID / 初始词条</label>
+            <select id="artifact-variant"></select>
+            <label class="artifact-label" for="artifact-main">主属性</label>
+            <select id="artifact-main"></select>
+            <div id="artifact-subs"></div>
+            <p id="artifact-stat-preview" class="artifact-help"></p>
+            <p class="artifact-help">次数表示该档位词条的叠加次数，可自定义。生成的装备需要当前游戏支持相应 ID 与写法。</p>
+            <pre id="artifact-command" aria-label="当前圣遗物指令"></pre>
+            <div id="artifact-output-options" class="artifact-output-options" hidden><label><input id="artifact-shortstat-output" type="checkbox">使用短指令</label><p>用 /g 缩短指令。超过 80 字时用数字顺序写法，保留词条和次数。关闭后恢复 /give。</p></div>
+            <p id="artifact-command-length" class="command-length" role="status" hidden></p>
+            <p id="artifact-error" role="status"></p>
+            <section id="artifact-checklist" aria-label="逐件复制清单" hidden><h3>逐件复制</h3><p id="artifact-copy-progress" role="status"></p><div id="artifact-piece-summary"></div><p id="artifact-build-stats" class="artifact-help"></p><button id="artifact-reset-progress" type="button">清空复制标记</button><p id="artifact-copy-error" role="status"></p></section>
+            </div>
+        </div>
+        <div class="artifact-footer"><p id="artifact-copy-context" aria-live="polite"></p><div class="artifact-footer-actions"><button type="button" id="artifact-copy-one" disabled>复制单件</button><button type="button" id="artifact-copy-all" disabled>逐件复制</button><button type="button" id="artifact-save" disabled>保存配装</button></div></div>
+    </div>
+
+    <div id="catalog-bar" class="side-bar">
+        <div class="catalog-heading"><div><p class="panel-eyebrow">把需要的资源找到</p><h2>分版本资料库</h2></div><button id="catalog-close" type="button" class="close-panel" aria-label="关闭资料库"><svg class="ui-icon"><use href="#i-close"/></svg></button></div>
+        <button type="button" id="side-catalog" class="side-launch" data-open-overview aria-haspopup="dialog" aria-controls="side-overview">任务总览<span>未接支线与接取条件　›</span></button>
+        <select id="catalog-category" aria-label="资料分类"><option>读取中…</option></select>
+        <div class="panel-search"><input id="catalog-search" type="search" aria-label="搜索资料" placeholder="搜索名称、ID、套装或标签" autocomplete="off"><button type="button" id="catalog-search-clear" class="search-clear" aria-label="清空资料搜索" hidden>×</button></div>
+        <p id="catalog-status" role="status" aria-live="polite">选择分类后可查询资料</p>
+        <p class="section-note" id="catalog-scope">当前使用 7.3 任务与地图资料，未收录中文名称时显示编号。</p>
+        <div id="catalog-results" aria-label="查询结果"></div>
+        <div class="catalog-pagination"><button type="button" id="catalog-prev" disabled>上一页</button><span id="catalog-page" aria-live="polite">1 / 1</span><button type="button" id="catalog-next" disabled>下一页</button></div>
+    </div>
+
+    <div id="worktop-bar" class="side-bar">
+        <div class="panel-heading"><div><p class="panel-eyebrow">组合 · 保存 · 再次使用</p><h2>编辑指令组</h2></div><button type="button" class="close-panel" data-close-panel="worktop-icon" aria-label="关闭编辑指令组"><svg class="ui-icon"><use href="#i-close"/></svg></button></div>
+        <div id="worktop-head">
+            <h3 bind="command-group">Command Group</h3>
+            <div class="param">
+                <span bind="command-group-title">Title: </span>
+                <div>
+                    <input id="worktop-title" bind="command-group-title-input" bind-target="placeholder" type="text" />
+                </div>
+            </div>
+            <textarea id="worktop-description" bind="command-group-description-input"
+                bind-target="placeholder"></textarea>
+            <div class="button-group">
+                <button type="button" bind="save-btn" id="worktop-save">💾Save</button>
+                <button type="button" bind="copy-btn" id="worktop-copy">📋Copy</button>
+            </div>
+        </div>
+        <div id="worktop-command-list"></div>
+    </div>
+
+    <div id="setting-bar" class="side-bar">
+        <div class="panel-heading"><div><p class="panel-eyebrow">使用指南与偏好</p><h2>设置</h2></div><button type="button" class="close-panel" data-close-panel="setting-icon" aria-label="关闭设置"><svg class="ui-icon"><use href="#i-close"/></svg></button></div>
+        <div id="global-setting">
+            <details class="usage-guide"><summary bind="usage-title">如何使用指令</summary>
+            <ol class="command-usage">
+                <li bind="usage-select">在首页选择“快捷指令”，或从“指令列表”选择指令并填写参数。</li>
+                <li bind="usage-copy">点击“复制”或生成结果，回到游戏，在指令输入处粘贴并发送。</li>
+                <li bind="usage-send">多条指令请逐条发送。剧情服提示无权限时，先私聊「指令专属机器人」发送「授权状态」，按提示发送「开通指令」并核对参数。</li>
+            </ol>
+            </details>
+            <p class="section-note" bind="usage-syntax">指令服用 A 型，剧情服用参数式。请按实际服务器选择，已存指令保留原文。</p>
+            <p class="data-version-note">剧情服 7.3 · 应用 1.5.0</p>
+            <div class="param">
+                <span bind="command-version-select">🗃 Command Version</span>
+                <div>
+                    <select id="command-version-select">
+                        <option value="astaps-7.2">指令服语法 · A 型 · 7.3</option>
+                            <option value="story-7.2">剧情服语法 · 参数式 · 7.3</option>
+                    </select>
+                </div>
+            </div>
+            <div class="param">
+                <label for="story-catalog">剧情服资料</label>
+                <div><select id="story-catalog"><option value="7.3">7.3 两服通用</option><option value="7.2">7.2 旧资料</option></select></div>
+            </div>
+            <p class="section-note" id="story-catalog-info" role="status">只影响离线资料。切换资料不会更换服务器或开通指令权限。</p>
+            <div class="param">
+                <span bind="lang-select">🌐Language</span>
+                <div>
+                    <select id="lang-select">
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group native-hidden" aria-hidden="true">
+            <div bind="install-app" id="install-app">📲 Install App</div>
+        </div>
+        <div class="button-group">
+            <button type="button" bind="clear-cache" id="clear-cache">⚠ Clear Cache</button>
+        </div>
+    </div>
+
+    <div class="modal hide" id="share-modal">
+        <div>
+            <h3 bind="share-code">本地指令文件</h3>
+            <p class="section-note" bind="local-files-note">将选中的指令组保存为 .gmh 文件，或从设备导入。</p>
+            <div class="button-group">
+                <div id="export-update" bind="export-update">📤保存文件</div>
+                <div id="import-download" bind="import-download">📥导入文件</div>
+            </div>
+            <input id="share-code" type="hidden">
+        </div>
+
+        <div>
+            <h3 bind="share-raw">剪贴板</h3>
+            <div class="button-group">
+                <div id="export-raw" bind="export-raw">📋Copy</div>
+                <div id="import-raw" bind="import-raw">💼Read</div>
+            </div>
+        </div>
+    </div>
+
+    <dialog id="syntax-help" aria-labelledby="syntax-help-title">
+        <h3 id="syntax-help-title">选择合适的指令语法</h3>
+        <p>类型标签用于区分适用的指令写法，不能只按版本号选择。</p>
+        <section><h4 data-asta-label>指令服 · A 型 · 7.3</h4><p>使用命名参数，例如：</p><code>/give 10000148 -l=90 -c=6 --skill-level=10</code><p>圣遗物使用完整的 --main-stat、--substat 参数。</p></section>
+        <section><h4>剧情服 · 参数式</h4><p>默认使用 7.3 资料。在游戏内私聊「指令专属机器人」发送「开通指令」。将生成的完整指令复制给机器人。用「授权状态」核对本人资格。</p></section>
+        <p>旧收藏与指令组按原文保留。批量武器预览、确认和查询仅适用于配套指令服。</p>
+        <form method="dialog"><button type="submit" autofocus>知道了</button></form>
+    </dialog>
+
+    <script src="./shared/core-state.js"></script>
+    <script src="./shared/player-commands.js"></script>
+<script src="./shared/player-tools72-model.js"></script>
+<script src="./quick/player-tools72.js"></script>
+    <script defer src="./shared/fast-scroll.js"></script>
+<dialog id="side-overview" aria-labelledby="side-title">
+  <div class="side-frame">
+    <header class="side-head">
+      <div class="side-heading">
+        <div><p class="side-kicker">剧情服　/　世界任务</p><h2 id="side-title">任务总览</h2></div>
+        <button type="button" id="side-close" aria-label="关闭任务总览" autofocus>×</button>
+      </div>
+      <div class="side-row-head"><strong id="side-summary" aria-live="polite"></strong><button type="button" id="side-refresh">刷新进度</button></div>
+      <div class="side-filters">
+        <input type="search" id="side-q" autocomplete="off" aria-label="搜索任务、编号、目标或前置" placeholder="搜任务、编号或前置">
+        <select id="side-filter" aria-label="筛选支线状态"><option>全部支线</option></select>
+        <select id="side-region" aria-label="筛选支线地区"><option>全部地区</option></select>
+      </div>
+    </header>
+    <div id="side-scroll">
+      <p id="side-scope" role="status"></p>
+      <button id="side-pair" class="side-action" type="button" hidden>复制本人支线同步口令</button>
+      <p id="side-pair-info" role="status" hidden></p>
+      <div class="side-row-head side-chat"><span id="side-result-count"></span><button type="button" id="side-copy">复制「任务总览」</button></div>
+      <p class="side-guide">在游戏中私聊「指令专属机器人」发送。查询不会接取、跳过或重置任务。部分任务缺少接取资料或地区。</p>
+      <div id="side-results"></div>
+    </div>
+    <p id="side-notice" aria-live="polite"></p>
+    <footer id="side-pager" hidden><button type="button" id="side-previous">上一页</button><span id="side-page"></span><button type="button" id="side-next">下一页</button></footer>
+  </div>
+</dialog>
+
+</body>
+
+</html>

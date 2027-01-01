@@ -1,0 +1,36 @@
+/* A 32px touch lane with a thin visual thumb; it never consumes layout width. */
+/* WebView also draws its own thin scrollbar. Hide that duplicate on every
+ * scrollable region; the fast-scroll control supplies the visible handle. */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.command-fast-scroll {
+    position: fixed; z-index: 1100; width: 32px; min-width: 32px; margin: 0; padding: 0;
+    box-sizing: border-box; border: 0; border-radius: 18px; background: transparent;
+    opacity: 0; visibility: hidden; pointer-events: none; touch-action: none;
+    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    transition: opacity .18s ease, visibility .18s; cursor: ns-resize;
+}
+.command-fast-scroll.is-visible { opacity: 1; visibility: visible; pointer-events: auto; }
+.command-fast-scroll::before {
+    content: ''; position: absolute; top: 0; bottom: 0; right: 9px; width: 3px;
+    border-radius: 4px; background: #839abb22; pointer-events: none;
+}
+.command-fast-scroll .command-fast-scroll-thumb {
+    position: absolute; display: block; top: 0; right: 6px; width: 9px; min-height: 44px;
+    margin: 0; border-radius: 8px; border: 1px solid #aff6ff80; box-sizing: border-box;
+    background: linear-gradient(180deg, #48deef, #8c95f9); box-shadow: 0 0 9px #48deef44;
+    pointer-events: none;
+}
+.command-fast-scroll .command-fast-scroll-label {
+    position: absolute; display: block; right: 38px; transform: translateY(-50%); width: max-content;
+    max-width: min(220px, 66vw); padding: 9px 12px; margin: 0; box-sizing: border-box;
+    border: 1px solid #67dcf088; border-radius: 13px; background: #122039f5; color: #d6f6ff;
+    font: 600 13px/1.5 system-ui, sans-serif; text-align: center; overflow: hidden;
+    white-space: nowrap; text-overflow: ellipsis; box-shadow: 0 5px 20px #0007;
+    opacity: 0; pointer-events: none; transition: opacity .12s ease;
+}
+.command-fast-scroll.is-dragging, .command-fast-scroll:focus-visible { background: #20365370; outline: 1px solid #73eafa99; }
+.command-fast-scroll.is-dragging .command-fast-scroll-label,
+.command-fast-scroll:focus-visible .command-fast-scroll-label { opacity: 1; }
+.command-fast-scroll.is-dragging .command-fast-scroll-thumb { width: 12px; right: 5px; background: linear-gradient(180deg, #8cf7ff, #c0adff); }
+@media (prefers-reduced-motion: reduce) { .command-fast-scroll, .command-fast-scroll .command-fast-scroll-label { transition: none; } }

@@ -1,0 +1,970 @@
+[
+  {
+    "id": "getAll",
+    "head": "/give all",
+    "label": "批量获取角色、武器或材料（不包含批量圣遗物）",
+    "params": [
+      {
+        "symbol": "等级 ",
+        "head": "lv",
+        "type": "number",
+        "name": "等级",
+        "value": 90,
+        "max": 90,
+        "min": 1,
+        "required": false
+      },
+      {
+        "symbol": "精炼等阶 ",
+        "head": "r",
+        "type": "number",
+        "name": "精炼等阶",
+        "value": 5,
+        "max": "5",
+        "min": "1",
+        "required": false
+      },
+      {
+        "symbol": "命座 ",
+        "head": "c",
+        "type": "number",
+        "name": "命座",
+        "value": 6,
+        "max": 6,
+        "min": 0,
+        "required": false
+      },
+      {
+        "symbol": "物品数量 ",
+        "head": "x",
+        "type": "number",
+        "name": "物品数量",
+        "value": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getArtifact",
+    "head": "/give",
+    "label": "获取一个自定义词条的圣遗物",
+    "params": [
+      {
+        "type": "artifactList",
+        "name": "圣遗物",
+        "value": {
+          "value": "47514",
+          "label": "【血红之证·空之杯】饮尽你的血泪"
+        },
+        "required": true
+      },
+      {
+        "symbol": "主属性 ",
+        "type": "mainPropList",
+        "name": "主属性",
+        "value": {
+          "value": "15002",
+          "label": "生命值百分比"
+        },
+        "required": true
+      },
+      {
+        "type": "propDataList",
+        "name": "副属性1",
+        "required": false,
+        "subparam": {
+          "name": "数量",
+          "type": "number",
+          "max": 99,
+          "min": 1
+        }
+      },
+      {
+        "type": "propDataList",
+        "name": "副属性2",
+        "required": false,
+        "subparam": {
+          "name": "数量",
+          "type": "number",
+          "max": 99,
+          "min": 1
+        }
+      },
+      {
+        "type": "propDataList",
+        "name": "副属性3",
+        "required": false,
+        "subparam": {
+          "name": "数量",
+          "type": "number",
+          "max": 99,
+          "min": 1
+        }
+      },
+      {
+        "type": "propDataList",
+        "name": "副属性4",
+        "required": false,
+        "subparam": {
+          "name": "数量",
+          "type": "number",
+          "max": 99,
+          "min": 1
+        }
+      },
+      {
+        "symbol": "等级 ",
+        "head": "lv",
+        "type": "number",
+        "name": "等级",
+        "max": 20,
+        "min": 0,
+        "value": 20,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "giveItem",
+    "head": "/give",
+    "label": "获取物品",
+    "params": [
+      {
+        "type": "itemList",
+        "name": "物品",
+        "value": {
+          "value": "201",
+          "label": "原石"
+        },
+        "required": true
+      },
+      {
+        "symbol": "物品数量 ",
+        "head": "x",
+        "type": "number",
+        "name": "物品数量",
+        "value": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "giveChar",
+    "head": "/give",
+    "label": "获取一个角色",
+    "params": [
+      {
+        "type": "avatarList",
+        "name": "角色",
+        "value": {
+          "value": "10000140",
+          "label": "沃雅妮莎"
+        },
+        "required": true
+      },
+      {
+        "symbol": "等级 ",
+        "head": "lv",
+        "type": "number",
+        "name": "等级",
+        "value": 90,
+        "max": 90,
+        "min": 1,
+        "required": false
+      },
+      {
+        "symbol": "命座 ",
+        "head": "c",
+        "type": "number",
+        "name": "命座",
+        "value": 6,
+        "max": 6,
+        "min": 0,
+        "required": false
+      }
+    ],
+    "note": "使用完整角色 ID；官方对应标签的 /give 解析器不会把角色道具 ID 识别为角色。"
+  },
+  {
+    "id": "getWeapon",
+    "head": "/give",
+    "label": "获取一个武器",
+    "params": [
+      {
+        "type": "weaponList",
+        "name": "武器",
+        "value": {
+          "value": "11522",
+          "label": "蝶变"
+        },
+        "required": true
+      },
+      {
+        "symbol": "物品数量 ",
+        "head": "x",
+        "type": "number",
+        "name": "物品数量",
+        "value": 1,
+        "required": false
+      },
+      {
+        "symbol": "等级 ",
+        "head": "lv",
+        "type": "number",
+        "name": "物品等级",
+        "value": 90,
+        "required": false,
+        "min": 1,
+        "max": 90
+      },
+      {
+        "symbol": "精炼等阶 ",
+        "head": "r",
+        "type": "number",
+        "name": "精炼等阶",
+        "value": 5,
+        "max": 5,
+        "min": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "head": "/give",
+    "id": "give",
+    "label": "获取命座",
+    "params": [
+      {
+        "type": "avatarConstellation",
+        "name": "角色命座",
+        "value": {
+          "value": "5140",
+          "label": "沃雅妮莎的命星"
+        },
+        "required": true
+      },
+      {
+        "symbol": "数量 ",
+        "head": "x",
+        "type": "number",
+        "name": "数量",
+        "value": 6,
+        "max": 6,
+        "min": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "setTalent",
+    "head": "/talent",
+    "label": "修改当前角色的战斗天赋等级",
+    "params": [
+      {
+        "symbol": "技能:",
+        "type": "avatarTalent",
+        "name": "技能",
+        "value": {
+          "value": "n",
+          "label": "普通攻击"
+        },
+        "required": true
+      },
+      {
+        "symbol": "等级 ",
+        "type": "number",
+        "name": "等级",
+        "value": 10,
+        "max": 15,
+        "min": 1,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "spawnEnitiy",
+    "head": "/spawn",
+    "label": "生成动物 / 实体",
+    "params": [
+      {
+        "type": "entityList",
+        "required": true,
+        "name": "实体"
+      },
+      {
+        "symbol": "数量 ",
+        "head": "x",
+        "type": "number",
+        "name": "数量",
+        "value": 1,
+        "min": 1,
+        "max": 99999999,
+        "required": false
+      },
+      {
+        "symbol": "等级 ",
+        "head": "lv",
+        "type": "number",
+        "name": "等级",
+        "max": 200,
+        "min": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "spawnMonster",
+    "head": "/spawn",
+    "label": "生成怪物",
+    "params": [
+      {
+        "type": "monsterList",
+        "required": true,
+        "name": "实体"
+      },
+      {
+        "symbol": "数量 ",
+        "head": "x",
+        "type": "number",
+        "name": "数量",
+        "value": 1,
+        "min": 1,
+        "max": 99999999,
+        "required": false
+      },
+      {
+        "symbol": "等级 ",
+        "head": "lv",
+        "type": "number",
+        "name": "等级",
+        "value": 90,
+        "max": 200,
+        "min": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "dropItem",
+    "head": "/drop",
+    "label": "在你附近掉落一个物品",
+    "params": [
+      {
+        "type": "itemList",
+        "name": "物品",
+        "required": true
+      },
+      {
+        "symbol": "*",
+        "head": "x",
+        "type": "number",
+        "name": "物品数量",
+        "value": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "setProp",
+    "head": "/prop",
+    "label": "无敌、无限能量或无限体力开关",
+    "params": [
+      {
+        "type": "select",
+        "name": "设置",
+        "value": "unlimitedenergy",
+        "required": true,
+        "data": {
+          "value": [
+            "unlimitedenergy",
+            "nostamina",
+            "godmode"
+          ],
+          "label": [
+            "无限能量",
+            "无限体力",
+            "无敌"
+          ]
+        }
+      },
+      {
+        "symbol": "开关 ",
+        "type": "select",
+        "name": "开关",
+        "value": "on",
+        "required": true,
+        "data": {
+          "value": [
+            "on",
+            "off",
+            "toggle"
+          ],
+          "label": [
+            "开启",
+            "关闭",
+            "切换"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "unlockTower",
+    "head": "/prop",
+    "label": "设置深渊楼层记录（实际层数依赖资源）",
+    "params": [
+      {
+        "type": "select",
+        "name": "设置",
+        "value": "unlocktower",
+        "required": true,
+        "data": {
+          "value": [
+            "unlocktower"
+          ],
+          "label": [
+            "深渊楼层"
+          ]
+        }
+      },
+      {
+        "symbol": "参数 ",
+        "type": "number",
+        "name": "楼层数（0至本服楼层总数）",
+        "value": 1,
+        "max": 2147483647,
+        "min": 0,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "unlockAll",
+    "head": "/unlockall",
+    "label": "批量解锁（可能强制完成主线，跳过剧情）",
+    "params": []
+  },
+  {
+    "id": "setFetter",
+    "head": "/setfetterlvl",
+    "label": "设置当前上场角色的好感级别",
+    "params": [
+      {
+        "symbol": "好感级别 ",
+        "type": "number",
+        "name": "好感级别",
+        "value": 10,
+        "max": 10,
+        "min": 1,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "setStats",
+    "head": "/stat",
+    "label": "设置或锁定当前角色属性（百分比数值：1 = 100%）",
+    "params": [
+      {
+        "symbol": "锁定开关 ",
+        "type": "select",
+        "name": "数值锁定",
+        "value": "",
+        "required": false,
+        "data": {
+          "value": [
+            "",
+            "lock"
+          ],
+          "label": [
+            "设置",
+            "锁定"
+          ]
+        }
+      },
+      {
+        "type": "statList",
+        "name": "属性",
+        "value": {
+          "label": "攻击",
+          "value": "atk"
+        },
+        "required": true
+      },
+      {
+        "symbol": "+",
+        "type": "number",
+        "name": "数值",
+        "value": 10000,
+        "max": 99999999999999,
+        "min": 0,
+        "required": true,
+        "step": "any"
+      }
+    ]
+  },
+  {
+    "id": "broadcast",
+    "head": "/broadcast",
+    "label": "向所有玩家发送一条消息",
+    "params": [
+      {
+        "symbol": "内容:",
+        "type": "string",
+        "name": "消息内容",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "clear",
+    "head": "/clear",
+    "label": "删除筛选范围内未装备、未锁定的物品（不可撤销）",
+    "params": [
+      {
+        "symbol": "类型 ",
+        "type": "select",
+        "name": "类型",
+        "data": {
+          "value": [
+            "all",
+            "wp",
+            "art",
+            "mat"
+          ],
+          "label": [
+            "全部",
+            "武器",
+            "圣遗物",
+            "材料"
+          ]
+        },
+        "value": "all",
+        "required": true
+      },
+      {
+        "symbol": "最大等级 ",
+        "head": "lv",
+        "type": "number",
+        "name": "最大等级（不填按核心默认）",
+        "required": false
+      },
+      {
+        "symbol": "最大精炼等阶 ",
+        "head": "r",
+        "type": "number",
+        "name": "最大精炼等阶（不填按核心默认）",
+        "required": false
+      },
+      {
+        "symbol": "最高稀有度 ",
+        "type": "select",
+        "name": "最高稀有度（上限）",
+        "data": {
+          "value": [
+            "",
+            "1*",
+            "2*",
+            "3*",
+            "4*",
+            "5*"
+          ],
+          "label": [
+            "核心默认（本核对版本四星及以下）",
+            "1星及以下",
+            "2星及以下",
+            "3星及以下",
+            "4星及以下",
+            "5星及以下"
+          ]
+        },
+        "value": "",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "heal",
+    "head": "/heal",
+    "label": "治疗队伍中所有角色",
+    "params": []
+  },
+  {
+    "id": "teamAdd",
+    "head": "/team add",
+    "label": "往小队中添加角色",
+    "params": [
+      {
+        "type": "avatarList",
+        "name": "角色",
+        "value": {
+          "value": "10000140",
+          "label": "沃雅妮莎"
+        },
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "teamRemove",
+    "head": "/team remove",
+    "label": "从小队中移除角色",
+    "params": [
+      {
+        "symbol": "小队位置 ",
+        "type": "number",
+        "name": "角色处于小队中的位置",
+        "value": 1,
+        "required": true
+      }
+    ]
+  },
+  {
+    "head": "/killall",
+    "label": "击杀当前或指定场景中已加载的怪物",
+    "params": [
+      {
+        "type": "sceneList",
+        "name": "场景",
+        "required": false
+      }
+    ],
+    "id": "killall"
+  },
+  {
+    "id": "killCharacter",
+    "head": "/killcharacter",
+    "label": "杀死当前角色",
+    "params": []
+  },
+  {
+    "id": "list",
+    "head": "/list",
+    "label": "列出在线玩家",
+    "params": []
+  },
+  {
+    "id": "resetConst",
+    "head": "/resetConst",
+    "label": "重置当前角色的命座",
+    "params": []
+  },
+  {
+    "id": "setConst",
+    "head": "/setConst",
+    "label": "设定当前角色命座",
+    "params": [
+      {
+        "symbol": "命座数量 ",
+        "type": "number",
+        "name": "命座数量",
+        "value": 1,
+        "max": 6,
+        "min": 0,
+        "required": true
+      },
+      {
+        "type": "select",
+        "name": "全部角色",
+        "value": "",
+        "required": false,
+        "data": {
+          "value": [
+            "",
+            "all"
+          ],
+          "label": [
+            "空",
+            "全部角色"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "getPos",
+    "head": "/pos",
+    "label": "获取当前所在坐标及场景id",
+    "params": []
+  },
+  {
+    "id": "teleport",
+    "head": "/teleport",
+    "label": "传送到指定地点",
+    "params": [
+      {
+        "symbol": "x坐标 ",
+        "type": "number",
+        "name": "X坐标",
+        "max": 999999999999,
+        "min": -999999999999,
+        "value": 500,
+        "required": true,
+        "step": "any"
+      },
+      {
+        "symbol": "y坐标 ",
+        "type": "number",
+        "name": "Y坐标",
+        "max": 999999999999,
+        "min": -999999999999,
+        "value": 500,
+        "required": true,
+        "step": "any"
+      },
+      {
+        "symbol": "z坐标 ",
+        "type": "number",
+        "name": "Z坐标",
+        "max": 999999999999,
+        "min": -999999999999,
+        "value": 1,
+        "required": true,
+        "step": "any"
+      },
+      {
+        "symbol": "场景 ",
+        "type": "sceneList",
+        "name": "世界（场景）",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "teleportAll",
+    "head": "/tpall",
+    "label": "将当前世界所有玩家传送到你的位置",
+    "params": []
+  },
+  {
+    "id": "setWeather",
+    "head": "/weather",
+    "label": "设置气候和天气",
+    "params": [
+      {
+        "symbol": "气候 ",
+        "type": "weather",
+        "name": "气候",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "quest",
+    "head": "/quest",
+    "label": "添加、完成或查询任务",
+    "params": [
+      {
+        "symbol": "操作 ",
+        "type": "select",
+        "name": "操作",
+        "value": "add",
+        "required": true,
+        "data": {
+          "value": [
+            "add",
+            "finish"
+          ],
+          "label": [
+            "添加",
+            "完成（跳过进度）"
+          ]
+        }
+      },
+      {
+        "type": "questList",
+        "name": "任务",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "spawnGadget",
+    "head": "/spawn",
+    "label": "生成机关",
+    "params": [
+      {
+        "type": "gadgetList",
+        "name": "机关",
+        "required": true
+      },
+      {
+        "type": "number",
+        "head": "x",
+        "name": "数量",
+        "value": 1,
+        "min": 1,
+        "max": 9999,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "enterDungeon",
+    "head": "/dungeon",
+    "label": "进入秘境",
+    "params": [
+      {
+        "type": "dungeonList",
+        "name": "秘境",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "playCutscene",
+    "head": "/cutscene",
+    "label": "播放过场",
+    "params": [
+      {
+        "type": "cutsceneList",
+        "name": "过场",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "questTalk",
+    "head": "/quest talking",
+    "label": "查询对话状态（填写对话 ID）",
+    "params": [
+      {
+        "type": "number",
+        "name": "对话 ID（talkId，不是任务 ID）",
+        "required": true,
+        "min": 1,
+        "max": 2147483647
+      }
+    ],
+    "implemented": false,
+    "verification": "unsupported-in-official-tag",
+    "disabledReason": "官方 v1.4.2 QuestCommand 只实现 add 和 finish，没有此分支；使用现代写法请切换 A/L。"
+  },
+  {
+    "id": "questDungeons",
+    "head": "/quest dungeons",
+    "label": "查询已完成副本 ID",
+    "params": [],
+    "implemented": false,
+    "verification": "unsupported-in-official-tag",
+    "disabledReason": "官方 v1.4.2 QuestCommand 只实现 add 和 finish，没有此分支；使用现代写法请切换 A/L。"
+  },
+  {
+    "id": "questDebug",
+    "head": "/quest debug",
+    "label": "切换任务日志记录（调试）",
+    "params": [
+      {
+        "type": "number",
+        "name": "任务 ID（手动填写）",
+        "required": true,
+        "min": 1,
+        "max": 2147483647
+      }
+    ],
+    "implemented": false,
+    "verification": "unsupported-in-official-tag",
+    "disabledReason": "官方 v1.4.2 QuestCommand 只实现 add 和 finish，没有此分支；使用现代写法请切换 A/L。"
+  },
+  {
+    "id": "questTriggers",
+    "head": "/quest triggers",
+    "label": "查询任务触发器（调试）",
+    "params": [
+      {
+        "type": "questList",
+        "name": "任务",
+        "required": true
+      }
+    ],
+    "implemented": false,
+    "verification": "unsupported-in-official-tag",
+    "disabledReason": "官方 v1.4.2 QuestCommand 只实现 add 和 finish，没有此分支；使用现代写法请切换 A/L。"
+  },
+  {
+    "id": "questGroupTriggers",
+    "head": "/quest grouptriggers",
+    "label": "查询场景组触发器（调试）",
+    "params": [
+      {
+        "type": "number",
+        "name": "场景组 ID（groupId，不是任务 ID）",
+        "required": true,
+        "min": 1,
+        "max": 2147483647
+      }
+    ],
+    "implemented": false,
+    "verification": "unsupported-in-official-tag",
+    "disabledReason": "官方 v1.4.2 QuestCommand 只实现 add 和 finish，没有此分支；使用现代写法请切换 A/L。"
+  },
+  {
+    "id": "unlockStats",
+    "head": "/stat unlock",
+    "label": "解除当前角色属性锁定",
+    "params": [
+      {
+        "type": "statList",
+        "name": "属性",
+        "value": {
+          "label": "攻击",
+          "value": "atk"
+        },
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "unlockMap",
+    "head": "/prop unlockmap",
+    "label": "解锁地图（本指令不能撤销）",
+    "params": [
+      {
+        "type": "select",
+        "name": "解锁范围",
+        "value": "on",
+        "required": true,
+        "data": {
+          "value": [
+            "on",
+            "all"
+          ],
+          "label": [
+            "常规传送点与区域",
+            "包括特殊/受限点位"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "setWorldLevel",
+    "head": "/prop worldlevel",
+    "label": "设置世界等级（0~9）",
+    "params": [
+      {
+        "type": "number",
+        "name": "世界等级",
+        "value": 8,
+        "min": 0,
+        "max": 9,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "setBattlePassLevel",
+    "head": "/prop bplevel",
+    "label": "设置纪行等级（0~50）",
+    "params": [
+      {
+        "type": "number",
+        "name": "纪行等级",
+        "value": 50,
+        "min": 0,
+        "max": 50,
+        "required": true
+      }
+    ]
+  }
+]

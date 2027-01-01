@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#080e1d">
+<title>原神指令助手</title>
+<link rel="stylesheet" href="entrance.css"><script defer src="entrance.js"></script>
+</head>
+<body>
+<div id="startup" role="status" aria-live="polite"><div class="connection"><img src="/assistant-portrait.png" width="68" height="68" alt=""><strong>原神指令助手</strong><span><i></i>正在连接本服…</span></div></div>
+<main id="form-page" hidden>
+<header>
+ <div class="brand"><img src="/assistant-portrait.png" width="34" height="34" alt="" style="display:block;flex:none;border-radius:11px;outline:1px solid #91faff22;outline-offset:-1px">原神指令助手</div>
+ <button id="change" class="link">更换服务器</button>
+</header>
+<section class="box">
+ <div class="title"><h1 id="headline">登录助手</h1><span class="badge">7.3 剧情服</span></div>
+ <p id="notice" role="status" aria-live="polite" hidden></p>
+ <form id="signin" autocomplete="off">
+   <label for="account">游戏账号</label>
+   <div class="field"><input type="text" id="account" autocapitalize="off" spellcheck="false" autocorrect="off" autocomplete="off" enterkeyhint="go" maxlength="64" placeholder="填写服主登记的账号" aria-describedby="rules"><button type="button" id="clear" aria-label="清空账号" hidden>×</button></div>
+   <p class="hint" id="rules">首次登录可用 24 小时，到期后请联系服主续期。</p>
+   <button class="mainbtn" id="submit" type="submit" disabled>登录助手</button>
+ </form>
+ <button type="button" class="retry" id="retry" hidden>重新连接</button>
+ <p id="feedback" aria-live="polite" hidden></p>
+ <div class="foot"><span id="state">本服连接</span><button id="check" class="link">检测连接</button></div>
+</section>
+<section class="guide" aria-labelledby="steps">
+ <div class="guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M6.2 4h11.6a3.2 3.2 0 0 1 3.2 3.2V15a3 3 0 0 1-3 3h-6l-5.5 3v-3h-.4a3 3 0 0 1-3.1-3V7.2A3.2 3.2 0 0 1 6.2 4Z"/><path d="m8 9 3 2-3 2m5 0h3"/></svg></div>
+ <div><h2 id="steps">游戏内开通指令</h2><p>进入自己的世界，私聊「指令专属机器人」发送 <strong>开通指令</strong>。助手到期后，已开通的游戏指令仍可使用。</p></div>
+</section>
+<details class="about"><summary>试用和续期说明</summary>
+ <p>首次安装并成功连接后可免登录试用。试用和登录后均可查询、生成和复制。登录成功后切换为账号时长，重新安装和换号不会重置原账号的期限。</p>
+ <p>本服通过设备标识的摘要核对试用资格。登录只需本服登记账号，请勿填写私人密码。续期会保留未用完的时间，原账号可继续登录。</p>
+</details>
+</main>
+</body>
+</html>

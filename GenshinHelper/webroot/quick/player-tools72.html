@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080c18"><title>7.2 常用操作 · 原神指令助手</title><link rel="stylesheet" href="quick.css"><link rel="stylesheet" href="player-tools72.css"><script defer src="../shared/player-tools72-model.js"></script><script defer src="player-tools72.js"></script><script src="../shared/session-boundary.js"></script>
+</head>
+<body><div class="app-shell tools-shell">
+<header class="page-header"><div class="header-topline"><a class="back-to-helper" href="index.html"><span aria-hidden="true">‹</span> 返回快捷指令</a><span class="offline-badge">7.2 · A 型</span></div><h1>常用操作</h1><p class="field-hint">仅适用 7.2 指令服。这里生成和复制，发送到游戏后才会执行。</p></header>
+<nav class="tools-tabs" role="group" aria-label="选择操作"><button type="button" data-tab="weapons">批量武器</button><button type="button" data-tab="rank">冒险等级</button><button type="button" data-tab="map">解锁地图</button></nav>
+<main>
+<section class="tools-panel" data-panel="weapons"><div class="tools-heading"><div><h2>补齐想要的武器</h2><p>先在游戏里看预览，确认后每种补一把。</p></div><span class="tools-badge">本人 · 补缺</span></div>
+<div class="tools-grid"><label>星级<select id="weapon-stars"><option value="5">五星</option><option value="4">四星</option><option value="3">三星</option><option value="2">二星</option><option value="1">一星</option><option value="0">全部星级</option></select></label><label>武器类型<select id="weapon-type"><option value="all">全部类型</option><option value="sword">单手剑</option><option value="claymore">双手剑</option><option value="polearm">长柄武器</option><option value="catalyst">法器</option><option value="bow">弓</option></select></label><label>等级<input id="weapon-level" inputmode="numeric" type="number" min="1" max="90" value="90"></label><label>精炼<select id="weapon-refinement"><option value="5">精炼5</option><option value="4">精炼4</option><option value="3">精炼3</option><option value="2">精炼2</option><option value="1">精炼1</option></select></label></div>
+<details class="tools-picker"><summary>也可以自选武器 <span id="selected-count">未选择</span></summary><label class="tools-search">搜索武器<input id="weapon-search" type="search" placeholder="名称或ID"></label><div class="tools-inline"><span id="weapon-match">正在读取资料…</span><button id="clear-selection" type="button" class="text-button">清空自选</button></div><div id="weapon-options" class="weapon-options"></div></details>
+<p class="field-hint" id="weapon-scope">默认按上方星级和类型筛选；有自选时按自选清单生成。实际匹配、已有数量以游戏预览为准。</p>
+<button type="button" class="primary-button tools-full" id="make-weapons">生成本次批次</button>
+<p class="field-hint">低星武器会按真实成长上限调整等级。已有武器不会被覆盖或自动强化。新建批次前先查询旧批次结果。</p>
+<div id="weapon-plans" class="weapon-plans" aria-live="polite"></div></section>
+
+<section class="tools-panel" data-panel="rank" hidden><div class="tools-heading"><div><h2>设置冒险等级</h2><p>直接设置等级，支持 1～60。</p></div></div>
+<div class="rank-presets" role="group" aria-label="常用冒险等级"><button type="button" data-rank="16">16级</button><button type="button" data-rank="30">30级</button><button type="button" data-rank="45">45级</button><button type="button" data-rank="60">60级</button></div>
+<label>目标冒险等级<input id="rank-value" type="number" inputmode="numeric" min="1" max="60" value="60"></label>
+<aside class="detail-note">等级变化会联动世界等级及部分任务条件；不等于完成全部突破任务或领取等级奖励。请确认这是你想设置的数值。</aside>
+<pre class="tools-command" id="rank-preview">/prop player_level 60</pre><button type="button" class="primary-button tools-full" id="copy-rank">确认等级并复制</button></section>
+
+<section class="tools-panel" data-panel="map" hidden><div class="tools-heading"><div><h2>按范围解锁地图</h2><p>保留任务保护，不改场景标签。</p></div></div>
+<label>解锁范围<select id="map-mode"><option value="scene">当前场景：普通传送锚点</option><option value="areas">当前场景：指定区域锚点</option><option value="all">全部已收录场景：地图点位</option></select></label>
+<div id="map-areas-box" hidden><label>区域编号<input id="map-areas" type="text" inputmode="numeric" placeholder="例如 1 2，以空格分隔"></label><p class="field-hint">先复制下方“查看区域列表”，在游戏回复中找到当前场景的编号。这里不填写场景ID或UID。</p></div>
+<button type="button" class="secondary-button tools-full" id="copy-map-list">复制“查看区域列表”</button>
+<pre class="tools-command" id="map-preview">/waypoints</pre><p class="field-hint" id="map-scope">只处理当前场景的普通锚点。受任务保护的点位会保留，不会补完剧情。</p><button type="button" class="primary-button tools-full" id="copy-map">确认范围并复制</button></section>
+<p class="tools-status" id="tools-status" role="status" aria-live="polite"></p>
+<div id="manual-copy" hidden><p class="field-hint">系统未允许直接复制，请长按下面文本复制。</p><textarea id="manual-text" readonly rows="3" aria-label="手动复制指令"></textarea></div>
+</main></div>
+<dialog id="tools-confirm" class="confirm-dialog tools-confirm" aria-labelledby="confirm-title"><h2 id="confirm-title">复制前确认</h2><p id="confirm-message"></p><pre class="tools-command" id="confirm-text"></pre><div class="confirm-actions"><button type="button" class="secondary-button" id="confirm-cancel">返回</button><button type="button" class="primary-button" id="confirm-copy">确认复制</button></div></dialog>
+</body></html>

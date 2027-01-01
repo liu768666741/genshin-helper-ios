@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080c18">
+  <meta name="color-scheme" content="dark">
+  <title>快捷指令 · 原神指令助手</title>
+  <link rel="stylesheet" href="quick.css">
+  <link rel="stylesheet" href="../shared/fast-scroll.css">
+  <link rel="stylesheet" href="player-tools72.css">
+  <script defer src="command-data.js"></script>
+  <script defer src="story-command-data.js"></script>
+  <script defer src="story72-command-data.js"></script>
+  <script defer src="../shared/core-state.js"></script>
+  <script defer src="../shared/player-commands.js"></script>
+  <script defer src="./command-data72.js"></script>
+<script defer src="a73.js"></script>
+  <script defer src="quick.js"></script>
+  <script defer src="../shared/fast-scroll.js"></script>
+<script src="../shared/session-boundary.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="page-header">
+      <div class="header-topline">
+        <a class="back-to-helper" id="back-to-helper" href="../index.html" aria-label="返回指令助手"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg><span>返回</span></a>
+        <div class="brand-line"><span class="brand-mark" aria-hidden="true">⌘</span><span>原神指令助手</span></div>
+        <span class="offline-badge"><span aria-hidden="true"></span>已登录</span>
+      </div>
+      <div class="heading-row">
+        <div><h1>快捷指令<span class="heading-dot" aria-hidden="true"></span></h1></div>
+      </div>
+      <div class="summary-line"><span class="preset-count">当前收录 <strong id="total-count">0</strong> 条玩家预设</span><span class="summary-divider" aria-hidden="true"></span><span>仅复制 · 不执行</span></div>
+    </header>
+
+    <main id="main-content">
+      <section class="toolbar" aria-label="查找快捷指令">
+        <label class="search-box" for="command-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input id="command-search" type="search" placeholder="搜索名称、指令或关键词" autocomplete="off" spellcheck="false"><button id="search-clear" type="button" class="icon-button hidden" aria-label="清空搜索">×</button></label>
+        <div class="core-controls"><label class="core-filter" for="core-filter">适用范围 <select id="core-filter"><option value="astaps-7.2">指令服语法 · 7.2</option><option value="story-7.2">剧情服语法 · 7.2</option></select></label></div>
+        <div class="category-list" id="category-list" role="group" aria-label="按分类筛选"></div>
+      </section>
+
+      <nav id="featured-tools72" hidden class="tools-featured72" aria-label="指令服常用操作"><a href="../index.html?commandProfile=astaps-7.2&amp;openGenerator=1&amp;openCommand=questList">任务清单<small>查看进度</small></a><a href="../index.html?commandProfile=astaps-7.2&amp;openGenerator=1&amp;openCommand=story73-skip-main">推进本章<small>填写主任务 ID</small></a><a href="../index.html?commandProfile=astaps-7.2&amp;openGenerator=1&amp;openCommand=story-recent-unlock-map">解锁地图<small>本人探索</small></a></nav>
+      <div class="results-heading"><div class="results-title"><h2 id="view-title">常用预设</h2><span id="result-count" aria-live="polite" aria-atomic="true">正在读取</span></div><a id="all-command-generator" class="all-command-generator" href="../index.html?openGenerator=1">玩家指令 →</a></div>
+      <div id="command-list" class="command-grid"></div>
+      <section class="empty-state hidden" id="empty-state" aria-live="polite"><div class="empty-icon" aria-hidden="true">⌕</div><h3 id="empty-title">没有找到指令</h3><p id="empty-description">试试输入“体力”“give”或其他关键词。</p><button type="button" id="reset-filters" class="secondary-button">清除筛选</button></section>
+      
+      <p id="storage-note" class="storage-note hidden">本地数据暂时无法读取或保存。原有数据仍保留，新更改需保存成功后才会生效。</p>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="快捷指令视图"><button class="nav-button active" type="button" data-view="all" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6" rx="1.5"></rect><rect x="14.5" y="3.5" width="6" height="6" rx="1.5"></rect><rect x="3.5" y="14.5" width="6" height="6" rx="1.5"></rect><rect x="14.5" y="14.5" width="6" height="6" rx="1.5"></rect></svg><span>全部</span></button><button class="nav-button" type="button" data-view="favorites"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.4l-5.6 2.9 1.1-6.3L3 9.6l6.2-.9z"></path></svg><span>收藏 <span id="favorite-count">0</span></span></button><button class="nav-button" type="button" data-view="recent"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8a9 9 0 1 1-.5 7M4 3v5h5M12 7v5l3.5 2"></path></svg><span>最近复制</span></button></nav>
+
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="sheet-header"><div><p class="eyebrow" id="detail-category">指令详情</p><h2 id="detail-title">指令详情</h2></div><button type="button" id="detail-close" class="icon-button close-button" aria-label="关闭指令详情">×</button></header>
+    <div class="sheet-body"><div id="detail-tags" class="tag-row"></div><aside id="detail-key-note" class="detail-note hidden"></aside><section id="detail-command-section"><h3>逐条复制</h3><div id="detail-commands" class="detail-command-list"></div></section><div class="editor-heading"><label for="command-editor">待复制文本</label><button id="restore-command" class="text-button" type="button">恢复原始指令</button></div><textarea id="command-editor" spellcheck="false" rows="3" aria-describedby="editor-hint parameter-warning"></textarea><p id="parameter-warning" class="parameter-warning hidden" role="status"></p><p id="editor-hint" class="field-hint">可修改数量、等级等参数；修改只用于本次复制，多条指令用换行分隔。</p><details id="source-details"><summary>说明与适用范围</summary><p id="detail-description"></p><aside id="detail-note" class="detail-note"></aside></details><div class="copy-fallback hidden" id="copy-fallback"><p>系统未允许直接复制。请长按选中文本，使用系统“复制”。</p><button type="button" id="select-copy-text" class="secondary-button">选中待复制文本</button></div></div>
+    <footer class="sheet-footer"><button id="detail-favorite" type="button" class="secondary-button">收藏</button><button id="copy-editor" type="button" class="primary-button">复制指令</button></footer>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="risk-dialog" aria-labelledby="risk-title" aria-describedby="risk-description"><div class="risk-symbol" aria-hidden="true">!</div><h2 id="risk-title">复制前确认</h2><p id="risk-description"></p><p class="field-hint">这里只复制文本，粘贴到游戏并发送后才会执行。</p><div class="confirm-actions"><button type="button" class="secondary-button" id="risk-cancel">返回</button><button type="button" class="danger-button" id="risk-confirm">确认复制</button></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript-note">请允许 JavaScript，才能搜索与复制指令。</p></noscript>
+</body>
+</html>

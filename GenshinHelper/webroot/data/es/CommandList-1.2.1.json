@@ -1,0 +1,636 @@
+[
+  {
+    "id": "getArtifact",
+    "head": "/gart",
+    "label": "Get artifact",
+    "params": [
+      {
+        "type": "artifactList",
+        "name": "Artifact",
+        "value": {
+          "value": "47514",
+          "label": "【血红之证·空之杯】饮尽你的血泪"
+        },
+        "required": true
+      },
+      {
+        "type": "mainPropList",
+        "name": "Main Attribute",
+        "value": {
+          "value": "15002",
+          "label": "生命值百分比"
+        },
+        "required": true
+      },
+      {
+        "type": "propDataList",
+        "name": "Attribute Ⅰ",
+        "required": false,
+        "subparam": {
+          "name": "Quantity",
+          "type": "number",
+          "max": 99,
+          "min": 1
+        }
+      },
+      {
+        "type": "propDataList",
+        "name": "Attribute Ⅱ",
+        "required": false,
+        "subparam": {
+          "name": "Quantity",
+          "type": "number",
+          "max": 99,
+          "min": 1
+        }
+      },
+      {
+        "type": "propDataList",
+        "name": "Attribute Ⅲ",
+        "required": false,
+        "subparam": {
+          "name": "Quantity",
+          "type": "number",
+          "max": 99,
+          "min": 1
+        }
+      },
+      {
+        "type": "propDataList",
+        "name": "Attribute Ⅳ",
+        "required": false,
+        "subparam": {
+          "name": "Quantity",
+          "type": "number",
+          "max": 99,
+          "min": 1
+        }
+      },
+      {
+        "type": "number",
+        "name": "Level",
+        "max": 21,
+        "min": 1,
+        "value": 21,
+        "required": true
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "spawnEnitiy",
+    "head": "/spawn",
+    "label": "Spawn Animal & Enitiy",
+    "params": [
+      {
+        "type": "entityList",
+        "required": true,
+        "name": "Entity"
+      },
+      {
+        "type": "number",
+        "name": "Quantity",
+        "value": 1,
+        "min": 1,
+        "max": 99999999,
+        "required": false
+      },
+      {
+        "type": "number",
+        "name": "Level",
+        "value": 90,
+        "max": 200,
+        "min": 1,
+        "required": false
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "spawnMonster",
+    "head": "/spawn",
+    "label": "Spawn Monster",
+    "params": [
+      {
+        "type": "monsterList",
+        "required": true,
+        "name": "Entity ID"
+      },
+      {
+        "type": "number",
+        "name": "quantity",
+        "value": 1,
+        "min": 1,
+        "max": 99999999,
+        "required": false
+      },
+      {
+        "type": "number",
+        "name": "Level",
+        "value": 90,
+        "max": 200,
+        "min": 1,
+        "required": false
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "giveItem",
+    "head": "/give",
+    "label": "Get item",
+    "params": [
+      {
+        "type": "itemList",
+        "name": "Item",
+        "value": {
+          "value": "201",
+          "label": "原石"
+        },
+        "required": true
+      },
+      {
+        "type": "number",
+        "name": "Quantity",
+        "value": 1,
+        "required": false
+      },
+      {
+        "type": "number",
+        "name": "Level",
+        "value": 1,
+        "required": false
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "giveChar",
+    "head": "/givechar",
+    "label": "Get character",
+    "params": [
+      {
+        "type": "avatarList",
+        "name": "Role",
+        "value": {
+          "value": "10000140",
+          "label": "沃雅妮莎"
+        },
+        "required": true
+      },
+      {
+        "type": "number",
+        "name": "Level",
+        "value": 90,
+        "max": 90,
+        "min": 1,
+        "required": false
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "getWeapon",
+    "head": "/give",
+    "label": "Get weapon",
+    "params": [
+      {
+        "type": "weaponList",
+        "name": "Weapon",
+        "value": {
+          "value": "11522",
+          "label": "蝶变"
+        },
+        "required": true
+      },
+      {
+        "type": "number",
+        "name": "Quantity",
+        "value": 1,
+        "required": false
+      },
+      {
+        "type": "number",
+        "name": "Level",
+        "value": 90,
+        "required": false
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "setTalent",
+    "head": "/talent",
+    "label": "Set talent level",
+    "params": [
+      {
+        "type": "avatarTalent",
+        "name": "Talent",
+        "value": {
+          "value": "n",
+          "label": "Normal Attack"
+        },
+        "required": true
+      },
+      {
+        "type": "number",
+        "name": "Level",
+        "value": 10,
+        "max": 99999,
+        "min": 1,
+        "required": true
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "dropItem",
+    "head": "/drop",
+    "label": "Drop an item near you",
+    "params": [
+      {
+        "type": "itemList",
+        "name": "Item",
+        "required": true
+      },
+      {
+        "type": "number",
+        "name": "Quantity",
+        "value": 1,
+        "required": false
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "getAll",
+    "head": "/giveall",
+    "label": "Get all items",
+    "params": [
+      {
+        "type": "string",
+        "name": "UID",
+        "required": false
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "setFetter",
+    "head": "/setfetterlevel",
+    "label": "Set the favorability of the currently playing character",
+    "params": [
+      {
+        "type": "number",
+        "name": "Favorability",
+        "value": 10,
+        "max": 10,
+        "min": 1,
+        "required": true
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "getPos",
+    "head": "/pos",
+    "label": "Get current coordinates and scene id",
+    "params": [],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "setWotldLevel",
+    "head": "/setworldlevel",
+    "label": "Set world level",
+    "params": [
+      {
+        "type": "number",
+        "name": "World Level",
+        "value": 7,
+        "max": 7,
+        "min": 1,
+        "required": true
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "setStats",
+    "head": "/setstats",
+    "label": "Set the combat attributes of the current character",
+    "params": [
+      {
+        "type": "statList",
+        "name": "Stats",
+        "value": {
+          "label": "attack",
+          "value": "atk"
+        },
+        "required": true
+      },
+      {
+        "type": "number",
+        "name": "value",
+        "value": 10000,
+        "max": 99999999999999,
+        "min": 0,
+        "required": true
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "broadcast",
+    "head": "/broadcast",
+    "label": "Send a message to all players",
+    "params": [
+      {
+        "type": "string",
+        "name": "Message",
+        "required": true
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "clear",
+    "head": "/clear",
+    "label": "Removed all unequipped and unlocked level 0 artifacts",
+    "params": [
+      {
+        "type": "select",
+        "name": "Type",
+        "data": {
+          "value": [
+            "all",
+            "wp",
+            "art",
+            "mat"
+          ],
+          "label": [
+            "All",
+            "Aweapon",
+            "Artifact",
+            "Material"
+          ]
+        },
+        "value": "all",
+        "required": true
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "godmode",
+    "head": "/godmode",
+    "label": "Set godmode",
+    "params": [],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "heal",
+    "head": "/heal",
+    "label": "Heals all characters on the team",
+    "params": [],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "head": "/killall",
+    "label": "Kills all mobs in the current world or the specified world",
+    "params": [
+      {
+        "type": "sceneList",
+        "name": "World (Scene)",
+        "required": false
+      }
+    ],
+    "id": "killall",
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "list",
+    "head": "/list",
+    "label": "list online players",
+    "params": [],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "resetConst",
+    "head": "/resetconst",
+    "label": "Reset the constellation of the current character",
+    "params": [],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "teleport",
+    "head": "/teleport",
+    "label": "Teleport to designated place",
+    "params": [
+      {
+        "type": "number",
+        "name": "X pos",
+        "max": 999999999999,
+        "min": -999999999999,
+        "value": 500,
+        "required": true
+      },
+      {
+        "type": "number",
+        "name": "Y pos",
+        "max": 999999999999,
+        "min": -999999999999,
+        "value": 500,
+        "required": true
+      },
+      {
+        "type": "number",
+        "name": "Z pos",
+        "max": 999999999999,
+        "min": -999999999999,
+        "value": 1,
+        "required": true
+      },
+      {
+        "type": "sceneList",
+        "name": "World (Scene)",
+        "required": false
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "killCharacter",
+    "head": "/killcharacter",
+    "label": "Kill current character",
+    "params": [
+      {
+        "type": "string",
+        "name": "UID",
+        "required": false
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "teleportAll",
+    "head": "/tpall",
+    "label": "Teleports all players in the current world to your location",
+    "params": [],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "setWeather",
+    "head": "/weather",
+    "label": "Set climate and weather",
+    "params": [
+      {
+        "type": "weather",
+        "name": "Climate",
+        "required": true
+      },
+      {
+        "type": "select",
+        "name": "Weather",
+        "value": "1",
+        "required": false,
+        "data": {
+          "value": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "label": [
+            "none",
+            "sunny",
+            "partly cloudy",
+            "rain",
+            "thunderstorm",
+            "Snow",
+            "FOG"
+          ]
+        }
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "setStamina",
+    "head": "/nostamina",
+    "label": "Set unlimited stamina",
+    "params": [
+      {
+        "type": "select",
+        "name": "state",
+        "value": "on",
+        "required": true,
+        "data": {
+          "value": [
+            "on",
+            "off",
+            "toggle"
+          ],
+          "label": [
+            "on",
+            "off",
+            "toggle"
+          ]
+        }
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "setUnlimitEnergy",
+    "head": "/unlimitenergy",
+    "label": "Set unlimited energy",
+    "params": [
+      {
+        "type": "select",
+        "name": "state",
+        "value": "on",
+        "required": true,
+        "data": {
+          "value": [
+            "on",
+            "off",
+            "toggle"
+          ],
+          "label": [
+            "on",
+            "off",
+            "toggle"
+          ]
+        }
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "unlockTower",
+    "head": "/unlocktower",
+    "label": "Unlock Deep Corridors",
+    "params": [],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  },
+  {
+    "id": "quest",
+    "head": "/quest",
+    "label": "Add or Finish quest",
+    "params": [
+      {
+        "type": "select",
+        "name": "state",
+        "value": "add",
+        "required": true,
+        "data": {
+          "value": [
+            "add",
+            "finish"
+          ],
+          "label": [
+            "add",
+            "finish"
+          ]
+        }
+      },
+      {
+        "type": "questList",
+        "name": "Quest",
+        "required": true
+      }
+    ],
+    "verification": "legacy-unverified",
+    "note": "Retained legacy compatibility template. No matching complete official implementation was identified for this menu version; not verified as A/L syntax or by live gameplay."
+  }
+]

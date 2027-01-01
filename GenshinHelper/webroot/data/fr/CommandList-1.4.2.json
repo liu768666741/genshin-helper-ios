@@ -1,0 +1,859 @@
+[
+  {
+    "id": "getAll",
+    "head": "/give all",
+    "label": "Give characters, weapons or materials in bulk (not all artifacts)",
+    "params": [
+      {
+        "head": "lv",
+        "type": "number",
+        "name": "Level",
+        "value": 90,
+        "max": 90,
+        "min": 1,
+        "required": false
+      },
+      {
+        "head": "r",
+        "type": "number",
+        "name": "Refined",
+        "value": 5,
+        "max": "5",
+        "min": "1",
+        "required": false
+      },
+      {
+        "head": "c",
+        "type": "number",
+        "name": "Constellation",
+        "value": 6,
+        "max": 6,
+        "min": 0,
+        "required": false
+      },
+      {
+        "head": "x",
+        "type": "number",
+        "name": "Quantity",
+        "value": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "getArtifact",
+    "head": "/give",
+    "label": "Get artifact",
+    "params": [
+      {
+        "type": "artifactList",
+        "name": "Artifact",
+        "value": {
+          "value": "47514",
+          "label": "【血红之证·空之杯】饮尽你的血泪"
+        },
+        "required": true
+      },
+      {
+        "type": "mainPropList",
+        "name": "Main Attribute",
+        "value": {
+          "value": "15002",
+          "label": "生命值百分比"
+        },
+        "required": true
+      },
+      {
+        "type": "propDataList",
+        "name": "Attribute Ⅰ",
+        "required": false,
+        "subparam": {
+          "name": "Quantity",
+          "type": "number",
+          "max": 99,
+          "min": 1
+        }
+      },
+      {
+        "type": "propDataList",
+        "name": "Attribute Ⅱ",
+        "required": false,
+        "subparam": {
+          "name": "Quantity",
+          "type": "number",
+          "max": 99,
+          "min": 1
+        }
+      },
+      {
+        "type": "propDataList",
+        "name": "Attribute Ⅲ",
+        "required": false,
+        "subparam": {
+          "name": "Quantity",
+          "type": "number",
+          "max": 99,
+          "min": 1
+        }
+      },
+      {
+        "type": "propDataList",
+        "name": "Attribute Ⅳ",
+        "required": false,
+        "subparam": {
+          "name": "Quantity",
+          "type": "number",
+          "max": 99,
+          "min": 1
+        }
+      },
+      {
+        "head": "lv",
+        "type": "number",
+        "name": "Level",
+        "max": 20,
+        "min": 0,
+        "value": 20,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "giveItem",
+    "head": "/give",
+    "label": "Get item",
+    "params": [
+      {
+        "type": "itemList",
+        "name": "Item",
+        "value": {
+          "value": "201",
+          "label": "原石"
+        },
+        "required": true
+      },
+      {
+        "head": "x",
+        "type": "number",
+        "name": "Quantity",
+        "value": 1,
+        "required": false
+      },
+      {
+        "head": "lv",
+        "type": "number",
+        "name": "Level",
+        "value": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "giveChar",
+    "head": "/give",
+    "label": "Get character",
+    "params": [
+      {
+        "type": "avatarList",
+        "name": "Character",
+        "value": {
+          "value": "10000140",
+          "label": "沃雅妮莎"
+        },
+        "required": true
+      },
+      {
+        "head": "lv",
+        "type": "number",
+        "name": "Level",
+        "value": 90,
+        "max": 90,
+        "min": 1,
+        "required": false
+      },
+      {
+        "head": "c",
+        "type": "number",
+        "name": "Constellation",
+        "value": 6,
+        "max": 6,
+        "min": 0,
+        "required": false
+      }
+    ],
+    "note": "Use full avatar ID; avatar item ID is not accepted by the official tagged /give parser."
+  },
+  {
+    "id": "getWeapon",
+    "head": "/give",
+    "label": "Get weapon",
+    "params": [
+      {
+        "type": "weaponList",
+        "name": "Weapon ID",
+        "value": {
+          "value": "11522",
+          "label": "蝶变"
+        },
+        "required": true
+      },
+      {
+        "head": "x",
+        "type": "number",
+        "name": "Quantity",
+        "value": 1,
+        "required": false
+      },
+      {
+        "head": "lv",
+        "type": "number",
+        "name": "Level",
+        "value": 90,
+        "required": false,
+        "min": 1,
+        "max": 90
+      },
+      {
+        "head": "r",
+        "type": "number",
+        "name": "Refined",
+        "value": 5,
+        "max": 5,
+        "min": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "setTalent",
+    "head": "/talent",
+    "label": "Set current character combat talent levels",
+    "params": [
+      {
+        "type": "avatarTalent",
+        "name": "Talent",
+        "value": {
+          "value": "n",
+          "label": "Normal Attack"
+        },
+        "required": true
+      },
+      {
+        "type": "number",
+        "name": "Level",
+        "value": 10,
+        "max": 15,
+        "min": 1,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "spawnEnitiy",
+    "head": "/spawn",
+    "label": "Spawn Animal & Enitiy",
+    "params": [
+      {
+        "type": "entityList",
+        "required": true,
+        "name": "Entity"
+      },
+      {
+        "head": "x",
+        "type": "number",
+        "name": "Quantity",
+        "value": 1,
+        "min": 1,
+        "max": 99999999,
+        "required": false
+      },
+      {
+        "head": "lv",
+        "type": "number",
+        "name": "Level",
+        "max": 200,
+        "min": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "spawnMonster",
+    "head": "/spawn",
+    "label": "Spawn Monster",
+    "params": [
+      {
+        "type": "monsterList",
+        "required": true,
+        "name": "Entity"
+      },
+      {
+        "head": "x",
+        "type": "number",
+        "name": "Quantity",
+        "value": 1,
+        "min": 1,
+        "max": 99999999,
+        "required": false
+      },
+      {
+        "head": "lv",
+        "type": "number",
+        "name": "Level",
+        "value": 90,
+        "max": 200,
+        "min": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "dropItem",
+    "head": "/drop",
+    "label": "Drop an item near you",
+    "params": [
+      {
+        "type": "itemList",
+        "name": "Item ID",
+        "required": true
+      },
+      {
+        "head": "x",
+        "type": "number",
+        "name": "number of things",
+        "value": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "setStamina",
+    "head": "/prop nostamina",
+    "label": "Set unlimited stamina",
+    "params": [
+      {
+        "type": "select",
+        "name": "state",
+        "value": "on",
+        "required": true,
+        "data": {
+          "value": [
+            "on",
+            "off",
+            "toggle"
+          ],
+          "label": [
+            "on",
+            "off",
+            "toggle"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "setUnlimitEnergy",
+    "head": "/prop unlimitedenergy",
+    "label": "Set unlimited energy",
+    "params": [
+      {
+        "type": "select",
+        "name": "state",
+        "value": "on",
+        "required": true,
+        "data": {
+          "value": [
+            "on",
+            "off",
+            "toggle"
+          ],
+          "label": [
+            "on",
+            "off",
+            "toggle"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "unlockTower",
+    "head": "/prop unlocktower",
+    "label": "Unlock the Deep Corridor",
+    "params": [
+      {
+        "type": "number",
+        "name": "Floor count (0 to server floor count)",
+        "value": 12,
+        "max": 2147483647,
+        "min": 0,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "godmode",
+    "head": "/prop godmode",
+    "label": "Set godmode",
+    "params": [
+      {
+        "type": "select",
+        "name": "state",
+        "value": "on",
+        "required": true,
+        "data": {
+          "value": [
+            "on",
+            "off",
+            "toggle"
+          ],
+          "label": [
+            "on",
+            "off",
+            "toggle"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "setWotldLevel",
+    "head": "/prop worldlevel",
+    "label": "Set world level",
+    "params": [
+      {
+        "type": "number",
+        "name": "World level",
+        "value": 7,
+        "max": 9,
+        "min": 0,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "setFetter",
+    "head": "/setfetterlvl",
+    "label": "Set the favorability of the currently playing character",
+    "params": [
+      {
+        "type": "number",
+        "name": "Favorability",
+        "value": 10,
+        "max": 10,
+        "min": 1,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "setStats",
+    "head": "/stat",
+    "label": "Set or lock current character stats (ratio: 1 = 100%)",
+    "params": [
+      {
+        "type": "select",
+        "name": "value lock",
+        "value": "",
+        "required": false,
+        "data": {
+          "value": [
+            "",
+            "lock"
+          ],
+          "label": [
+            "Set",
+            "Lock"
+          ]
+        }
+      },
+      {
+        "type": "statList",
+        "name": "Attributes",
+        "value": {
+          "label": "attack",
+          "value": "atk"
+        },
+        "required": true
+      },
+      {
+        "type": "number",
+        "name": "Value",
+        "value": 10000,
+        "max": 99999999999999,
+        "min": 0,
+        "required": true,
+        "step": "any"
+      }
+    ]
+  },
+  {
+    "id": "broadcast",
+    "head": "/broadcast",
+    "label": "Send a message to all players",
+    "params": [
+      {
+        "type": "string",
+        "name": "Message",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "clear",
+    "head": "/clear",
+    "label": "Delete matching unequipped, unlocked items (irreversible)",
+    "params": [
+      {
+        "type": "select",
+        "name": "type",
+        "data": {
+          "value": [
+            "all",
+            "wp",
+            "art",
+            "mat"
+          ],
+          "label": [
+            "All",
+            "Weapon",
+            "Artifact",
+            "Material"
+          ]
+        },
+        "value": "all",
+        "required": true
+      },
+      {
+        "head": "lv",
+        "type": "number",
+        "required": false,
+        "name": "Maximum level (blank: server default)"
+      },
+      {
+        "head": "r",
+        "type": "number",
+        "required": false,
+        "name": "Maximum refinement (blank: server default)"
+      },
+      {
+        "type": "select",
+        "required": false,
+        "name": "Maximum rarity",
+        "value": "",
+        "data": {
+          "value": [
+            "",
+            "1*",
+            "2*",
+            "3*",
+            "4*",
+            "5*"
+          ],
+          "label": [
+            "Server default (audited: up to 4 stars)",
+            "Up to 1 stars",
+            "Up to 2 stars",
+            "Up to 3 stars",
+            "Up to 4 stars",
+            "Up to 5 stars"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "heal",
+    "head": "/heal",
+    "label": "Heals all characters on the team",
+    "params": []
+  },
+  {
+    "head": "/killall",
+    "label": "Kill loaded monsters in the current or specified scene",
+    "params": [
+      {
+        "type": "sceneList",
+        "name": "Scene",
+        "required": false
+      }
+    ],
+    "id": "killall"
+  },
+  {
+    "id": "killCharacter",
+    "head": "/killcharacter",
+    "label": "kill current character",
+    "params": []
+  },
+  {
+    "id": "list",
+    "head": "/list",
+    "label": "list online players",
+    "params": []
+  },
+  {
+    "id": "resetConst",
+    "head": "/resetConst",
+    "label": "Reset the constellation of the current character",
+    "params": []
+  },
+  {
+    "id": "setConst",
+    "head": "/setConst",
+    "label": "Set the current character constellation",
+    "params": [
+      {
+        "type": "number",
+        "name": "Quantity",
+        "value": 1,
+        "max": 6,
+        "min": 0,
+        "required": true
+      },
+      {
+        "type": "select",
+        "name": "Character",
+        "value": "",
+        "required": false,
+        "data": {
+          "value": [
+            "",
+            "all"
+          ],
+          "label": [
+            "null",
+            "All Character"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "getPos",
+    "head": "/pos",
+    "label": "Get current coordinates and scene id",
+    "params": []
+  },
+  {
+    "id": "teleport",
+    "head": "/teleport",
+    "label": "Teleport to designated place",
+    "params": [
+      {
+        "type": "number",
+        "name": "X pos",
+        "max": 999999999999,
+        "min": -999999999999,
+        "value": 500,
+        "required": true,
+        "step": "any"
+      },
+      {
+        "type": "number",
+        "name": "Y pos",
+        "max": 999999999999,
+        "min": -999999999999,
+        "value": 500,
+        "required": true,
+        "step": "any"
+      },
+      {
+        "type": "number",
+        "name": "Z pos",
+        "max": 999999999999,
+        "min": -999999999999,
+        "value": 1,
+        "required": true,
+        "step": "any"
+      },
+      {
+        "type": "sceneList",
+        "name": "World (Scene)",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "teleportAll",
+    "head": "/tpall",
+    "label": "Teleports all players in the current world to your location",
+    "params": []
+  },
+  {
+    "id": "setWeather",
+    "head": "/weather",
+    "label": "Set climate and weather",
+    "params": [
+      {
+        "type": "weather",
+        "name": "Climate",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "quest",
+    "head": "/quest",
+    "label": "Add, finish or inspect a quest",
+    "params": [
+      {
+        "type": "select",
+        "name": "state",
+        "value": "add",
+        "required": true,
+        "data": {
+          "value": [
+            "add",
+            "finish"
+          ],
+          "label": [
+            "Add",
+            "Finish (skips progress)"
+          ]
+        }
+      },
+      {
+        "type": "questList",
+        "name": "Quest",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "spawnGadget",
+    "head": "/spawn",
+    "label": "Spawn a gadget",
+    "params": [
+      {
+        "type": "gadgetList",
+        "name": "Gadget",
+        "required": true
+      },
+      {
+        "type": "number",
+        "head": "x",
+        "name": "Amount",
+        "value": 1,
+        "min": 1,
+        "max": 9999,
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "enterDungeon",
+    "head": "/dungeon",
+    "label": "Enter a dungeon",
+    "params": [
+      {
+        "type": "dungeonList",
+        "name": "Dungeon",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "playCutscene",
+    "head": "/cutscene",
+    "label": "Play a cutscene",
+    "params": [
+      {
+        "type": "cutsceneList",
+        "name": "Cutscene",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "questTalk",
+    "head": "/quest talking",
+    "label": "Inspect a talk (enter talk ID)",
+    "params": [
+      {
+        "type": "number",
+        "name": "Talk ID (not quest ID)",
+        "required": true,
+        "min": 1,
+        "max": 2147483647
+      }
+    ],
+    "implemented": false,
+    "verification": "unsupported-in-official-tag",
+    "disabledReason": "Official v1.4.2 QuestCommand only implements add and finish; this branch is unavailable."
+  },
+  {
+    "id": "questDungeons",
+    "head": "/quest dungeons",
+    "label": "List completed dungeon IDs",
+    "params": [],
+    "implemented": false,
+    "verification": "unsupported-in-official-tag",
+    "disabledReason": "Official v1.4.2 QuestCommand only implements add and finish; this branch is unavailable."
+  },
+  {
+    "id": "questDebug",
+    "head": "/quest debug",
+    "label": "Toggle quest logging (debug)",
+    "params": [
+      {
+        "type": "number",
+        "name": "Quest ID (enter manually)",
+        "required": true,
+        "min": 1,
+        "max": 2147483647
+      }
+    ],
+    "implemented": false,
+    "verification": "unsupported-in-official-tag",
+    "disabledReason": "Official v1.4.2 QuestCommand only implements add and finish; this branch is unavailable."
+  },
+  {
+    "id": "questTriggers",
+    "head": "/quest triggers",
+    "label": "Inspect quest triggers (debug)",
+    "params": [
+      {
+        "type": "questList",
+        "name": "Quest",
+        "required": true
+      }
+    ],
+    "implemented": false,
+    "verification": "unsupported-in-official-tag",
+    "disabledReason": "Official v1.4.2 QuestCommand only implements add and finish; this branch is unavailable."
+  },
+  {
+    "id": "questGroupTriggers",
+    "head": "/quest grouptriggers",
+    "label": "Inspect scene group triggers (debug)",
+    "params": [
+      {
+        "type": "number",
+        "name": "Scene group ID (not quest ID)",
+        "required": true,
+        "min": 1,
+        "max": 2147483647
+      }
+    ],
+    "implemented": false,
+    "verification": "unsupported-in-official-tag",
+    "disabledReason": "Official v1.4.2 QuestCommand only implements add and finish; this branch is unavailable."
+  },
+  {
+    "id": "unlockStats",
+    "head": "/stat unlock",
+    "label": "Unlock current character stat",
+    "params": [
+      {
+        "type": "statList",
+        "name": "Attributes",
+        "value": {
+          "label": "attack",
+          "value": "atk"
+        },
+        "required": true
+      }
+    ]
+  }
+]
