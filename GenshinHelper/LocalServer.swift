@@ -14,7 +14,9 @@ final class LocalServer {
     func start() throws -> UInt16 {
         let params = NWParameters.tcp
         params.allowLocalEndpointReuse = true
-        let l = try NWListener(using: params, on: .any)
+        // Fixed port: the WKWebView origin (and therefore localStorage state/keys) must stay stable across launches.
+        let fixedPort = NWEndpoint.Port(rawValue: 18089)!
+        let l = try NWListener(using: params, on: fixedPort)
         let sem = DispatchSemaphore(value: 0)
         var readyPort: UInt16 = 0
         l.stateUpdateHandler = { state in
